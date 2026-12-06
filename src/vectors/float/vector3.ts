@@ -348,6 +348,24 @@ export class Vector3 {
     return out
   }
 
+  /**
+   * Refracts an incident vector through a surface with the given relative
+   * index of refraction. Returns the zero vector for total internal reflection.
+   */
+  static refract(v: Vector3, normal: Vector3, eta: number, out = new Vector3()): Vector3 {
+    const dot = this.dot(normal, v)
+    const discriminant = 1 - eta * eta * (1 - dot * dot)
+
+    if (discriminant < 0) return this.set(0, 0, 0, out)
+
+    const multiplier = eta * dot + Math.sqrt(discriminant)
+    const scaledNormal = this.multiplyScalar(normal, multiplier)
+    this.multiplyScalar(v, eta, out)
+    this.subtract(out, scaledNormal, out)
+
+    return out
+  }
+
   static angleBetween(v1: Vector3, v2: Vector3): number {
     return Math.acos(v1.dot(v1) / (v1.magnitude() * v2.magnitude()))
   }
