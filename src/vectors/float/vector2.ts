@@ -279,6 +279,26 @@ export class Vector2 {
     return out
   }
 
+  /**
+   * Returns the component-wise minimum of two vectors.
+   */
+  static min(v1: Vector2, v2: Vector2, out = new Vector2()): Vector2 {
+    out.x = Math.min(v1.x, v2.x)
+    out.y = Math.min(v1.y, v2.y)
+
+    return out
+  }
+
+  /**
+   * Returns the component-wise maximum of two vectors.
+   */
+  static max(v1: Vector2, v2: Vector2, out = new Vector2()): Vector2 {
+    out.x = Math.max(v1.x, v2.x)
+    out.y = Math.max(v1.y, v2.y)
+
+    return out
+  }
+
   static multiply(v1: Vector2, v2: Vector2, out = new Vector2()): Vector2 {
     out.x = v1.x * v2.x
     out.y = v1.y * v2.y
