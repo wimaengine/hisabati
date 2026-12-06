@@ -1,5 +1,5 @@
 import { Rotary } from '../angles'
-import { Vector2 } from '../vectors'
+import { Vector2, Vector3 } from '../vectors'
 
 /**
  * Represents a 2x3 affine.
@@ -57,6 +57,36 @@ export class Affine2 {
    */
   serialize(): Affine2Like {
     return Affine2.serialize(this)
+  }
+
+  /**
+   * Returns the indexed row as a vector (indices are zero-based).
+   */
+  getRow(index: number): Vector3 {
+    return Affine2.getRow(this, index)
+  }
+
+  /**
+   * Replaces the indexed row with a vector (indices are zero-based).
+   * Returns whether the row was replaced.
+   */
+  setRow(index: number, vector: Vector3): boolean {
+    return Affine2.setRow(this, index, vector, this)
+  }
+
+  /**
+   * Returns the indexed column as a vector (indices are zero-based).
+   */
+  getColumn(index: number): Vector2 {
+    return Affine2.getColumn(this, index)
+  }
+
+  /**
+   * Replaces the indexed column with a vector (indices are zero-based).
+   * Returns whether the column was replaced.
+   */
+  setColumn(index: number, vector: Vector2): boolean {
+    return Affine2.setColumn(this, index, vector, this)
   }
 
   /**
@@ -173,6 +203,87 @@ export class Affine2 {
     out.y = affine.y
 
     return out
+  }
+
+  /**
+   * Returns an affine row as a vector (indices are zero-based).
+   */
+  static getRow(affine: Affine2, index: number, out = new Vector3()): Vector3 {
+    switch (index) {
+      case 0: return Vector3.set(affine.a, affine.c, affine.x, out)
+      case 1: return Vector3.set(affine.b, affine.d, affine.y, out)
+      default: throw new RangeError(`Affine2 row index out of range: ${index}`)
+    }
+  }
+
+  /**
+   * Replaces an affine row with a vector (indices are zero-based).
+   * Returns whether the row was replaced.
+   */
+  static setRow(affine: Affine2, index: number, vector: Vector3, out = affine): boolean {
+    if (!Number.isInteger(index) || index < 0 || index > 1) {
+      return false
+    }
+
+    const { x, y, z } = vector
+    Affine2.copy(affine, out)
+
+    switch (index) {
+      case 0:
+        out.a = x
+        out.c = y
+        out.x = z
+        break
+      case 1:
+        out.b = x
+        out.d = y
+        out.y = z
+        break
+    }
+
+    return true
+  }
+
+  /**
+   * Returns an affine column as a vector (indices are zero-based).
+   */
+  static getColumn(affine: Affine2, index: number, out = new Vector2()): Vector2 {
+    switch (index) {
+      case 0: return Vector2.set(affine.a, affine.b, out)
+      case 1: return Vector2.set(affine.c, affine.d, out)
+      case 2: return Vector2.set(affine.x, affine.y, out)
+      default: throw new RangeError(`Affine2 column index out of range: ${index}`)
+    }
+  }
+
+  /**
+   * Replaces an affine column with a vector (indices are zero-based).
+   * Returns whether the column was replaced.
+   */
+  static setColumn(affine: Affine2, index: number, vector: Vector2, out = affine): boolean {
+    if (!Number.isInteger(index) || index < 0 || index > 2) {
+      return false
+    }
+
+    const { x, y } = vector
+    Affine2.copy(affine, out)
+
+    switch (index) {
+      case 0:
+        out.a = x
+        out.b = y
+        break
+      case 1:
+        out.c = x
+        out.d = y
+        break
+      case 2:
+        out.x = x
+        out.y = y
+        break
+    }
+
+    return true
   }
 
   /**
