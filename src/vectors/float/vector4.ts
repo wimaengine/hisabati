@@ -350,6 +350,24 @@ export class Vector4 {
     return out
   }
 
+  /**
+   * Refracts an incident vector through a surface with the given relative
+   * index of refraction. Returns the zero vector for total internal reflection.
+   */
+  static refract(v: Vector4, normal: Vector4, eta: number, out = new Vector4()): Vector4 {
+    const dot = this.dot(normal, v)
+    const discriminant = 1 - eta * eta * (1 - dot * dot)
+
+    if (discriminant < 0) return this.set(0, 0, 0, 0, out)
+
+    const multiplier = eta * dot + Math.sqrt(discriminant)
+    const scaledNormal = this.multiplyScalar(normal, multiplier)
+    this.multiplyScalar(v, eta, out)
+    this.subtract(out, scaledNormal, out)
+
+    return out
+  }
+
   static equal(a: Vector4, b: Vector4): boolean {
     return (
       (a.x === b.x) &&
