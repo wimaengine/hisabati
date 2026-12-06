@@ -1,4 +1,4 @@
-import { Vector3 } from '../vectors'
+import { Vector3, Vector4 } from '../vectors'
 import { Quaternion } from '../angles'
 import { Matrix3, Matrix4 } from '../matrices'
 import { invert } from '../functions'
@@ -98,6 +98,36 @@ export class Affine3 {
    */
   serialize(): Affine3Like {
     return Affine3.serialize(this)
+  }
+
+  /**
+   * Returns the indexed row as a vector (indices are zero-based).
+   */
+  getRow(index: number): Vector4 {
+    return Affine3.getRow(this, index)
+  }
+
+  /**
+   * Replaces the indexed row with a vector (indices are zero-based).
+   * Returns whether the row was replaced.
+   */
+  setRow(index: number, vector: Vector4): boolean {
+    return Affine3.setRow(this, index, vector, this)
+  }
+
+  /**
+   * Returns the indexed column as a vector (indices are zero-based).
+   */
+  getColumn(index: number): Vector3 {
+    return Affine3.getColumn(this, index)
+  }
+
+  /**
+   * Replaces the indexed column with a vector (indices are zero-based).
+   * Returns whether the column was replaced.
+   */
+  setColumn(index: number, vector: Vector3): boolean {
+    return Affine3.setColumn(this, index, vector, this)
   }
 
   /**
@@ -240,6 +270,105 @@ export class Affine3 {
     out.z = affine.z
 
     return out
+  }
+
+  /**
+   * Returns an affine row as a vector (indices are zero-based).
+   */
+  static getRow(affine: Affine3, index: number, out = new Vector4()): Vector4 {
+    switch (index) {
+      case 0: return Vector4.set(affine.a, affine.d, affine.g, affine.x, out)
+      case 1: return Vector4.set(affine.b, affine.e, affine.h, affine.y, out)
+      case 2: return Vector4.set(affine.c, affine.f, affine.i, affine.z, out)
+      default: throw new RangeError(`Affine3 row index out of range: ${index}`)
+    }
+  }
+
+  /**
+   * Replaces an affine row with a vector (indices are zero-based).
+   * Returns whether the row was replaced.
+   */
+  static setRow(affine: Affine3, index: number, vector: Vector4, out = affine): boolean {
+    if (!Number.isInteger(index) || index < 0 || index > 2) {
+      return false
+    }
+
+    const { x, y, z, w } = vector
+    Affine3.copy(affine, out)
+
+    switch (index) {
+      case 0:
+        out.a = x
+        out.d = y
+        out.g = z
+        out.x = w
+        break
+      case 1:
+        out.b = x
+        out.e = y
+        out.h = z
+        out.y = w
+        break
+      case 2:
+        out.c = x
+        out.f = y
+        out.i = z
+        out.z = w
+        break
+    }
+
+    return true
+  }
+
+  /**
+   * Returns an affine column as a vector (indices are zero-based).
+   */
+  static getColumn(affine: Affine3, index: number, out = new Vector3()): Vector3 {
+    switch (index) {
+      case 0: return Vector3.set(affine.a, affine.b, affine.c, out)
+      case 1: return Vector3.set(affine.d, affine.e, affine.f, out)
+      case 2: return Vector3.set(affine.g, affine.h, affine.i, out)
+      case 3: return Vector3.set(affine.x, affine.y, affine.z, out)
+      default: throw new RangeError(`Affine3 column index out of range: ${index}`)
+    }
+  }
+
+  /**
+   * Replaces an affine column with a vector (indices are zero-based).
+   * Returns whether the column was replaced.
+   */
+  static setColumn(affine: Affine3, index: number, vector: Vector3, out = affine): boolean {
+    if (!Number.isInteger(index) || index < 0 || index > 3) {
+      return false
+    }
+
+    const { x, y, z } = vector
+    Affine3.copy(affine, out)
+
+    switch (index) {
+      case 0:
+        out.a = x
+        out.b = y
+        out.c = z
+        break
+      case 1:
+        out.d = x
+        out.e = y
+        out.f = z
+        break
+      case 2:
+        out.g = x
+        out.h = y
+        out.i = z
+        break
+      case 3:
+        out.x = x
+        out.y = y
+        out.z = z
+        break
+    }
+
+    return true
   }
 
   /**

@@ -1,6 +1,6 @@
 import { test, describe } from "node:test";
-import { Affine3,Vector3,Quaternion,INV_SQRT2 } from "../../dist/index.module.js";
-import { deepStrictEqual, strictEqual } from "node:assert";
+import { Affine3,Vector3,Vector4,Quaternion,INV_SQRT2 } from "../../dist/index.module.js";
+import { deepStrictEqual, strictEqual, throws } from "node:assert";
 
 describe("Testing `Affine3`", () => {
     test('`Affine3` constructor is correct', () => {
@@ -641,5 +641,157 @@ describe("Testing `Affine3`", () => {
             0, 0, 0, 0
         )
         deepStrictEqual(Affine3.Zero, expected)
+    })
+
+    test("`Affine3.getRow` and `getColumn` return indexed vectors", () => {
+        const affine = new Affine3(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12
+        )
+
+        deepStrictEqual(affine.getRow(0), new Vector4(1, 2, 3, 4))
+        deepStrictEqual(affine.getRow(1), new Vector4(5, 6, 7, 8))
+        deepStrictEqual(affine.getRow(2), new Vector4(9, 10, 11, 12))
+        deepStrictEqual(affine.getColumn(0), new Vector3(1, 5, 9))
+        deepStrictEqual(affine.getColumn(1), new Vector3(2, 6, 10))
+        deepStrictEqual(affine.getColumn(2), new Vector3(3, 7, 11))
+        deepStrictEqual(affine.getColumn(3), new Vector3(4, 8, 12))
+
+        const rowOut = new Vector4()
+        const columnOut = new Vector3()
+
+        strictEqual(Affine3.getRow(affine, 2, rowOut), rowOut)
+        deepStrictEqual(rowOut, new Vector4(9, 10, 11, 12))
+        strictEqual(Affine3.getColumn(affine, 1, columnOut), columnOut)
+        deepStrictEqual(columnOut, new Vector3(2, 6, 10))
+    })
+
+    test("`Affine3.setRow` and `setColumn` replace each indexed vector", () => {
+        const rows = new Affine3(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12
+        )
+
+        strictEqual(rows.setRow(0, new Vector4(21, 22, 23, 24)), true)
+        strictEqual(rows.setRow(1, new Vector4(25, 26, 27, 28)), true)
+        strictEqual(rows.setRow(2, new Vector4(29, 30, 31, 32)), true)
+        deepStrictEqual(rows, new Affine3(
+            21, 22, 23, 24,
+            25, 26, 27, 28,
+            29, 30, 31, 32
+        ))
+
+        const columns = new Affine3(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12
+        )
+
+        strictEqual(columns.setColumn(0, new Vector3(41, 42, 43)), true)
+        strictEqual(columns.setColumn(1, new Vector3(44, 45, 46)), true)
+        strictEqual(columns.setColumn(2, new Vector3(47, 48, 49)), true)
+        strictEqual(columns.setColumn(3, new Vector3(50, 51, 52)), true)
+        deepStrictEqual(columns, new Affine3(
+            41, 44, 47, 50,
+            42, 45, 48, 51,
+            43, 46, 49, 52
+        ))
+    })
+
+    test("`Affine3` static row and column setters copy into the output", () => {
+        const source = new Affine3(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12
+        )
+        const rowOut = new Affine3()
+        const columnOut = new Affine3()
+
+        strictEqual(Affine3.setRow(source, 1, new Vector4(31, 32, 33, 34), rowOut), true)
+        deepStrictEqual(rowOut, new Affine3(
+            1, 2, 3, 4,
+            31, 32, 33, 34,
+            9, 10, 11, 12
+        ))
+        strictEqual(Affine3.setColumn(source, 3, new Vector3(41, 42, 43), columnOut), true)
+        deepStrictEqual(columnOut, new Affine3(
+            1, 2, 3, 41,
+            5, 6, 7, 42,
+            9, 10, 11, 43
+        ))
+        deepStrictEqual(source, new Affine3(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12
+        ))
+
+        const rowInput = new Affine3(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12
+        )
+        const columnInput = new Affine3(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12
+        )
+
+        strictEqual(Affine3.setRow(rowInput, 0, new Vector4(51, 52, 53, 54)), true)
+        deepStrictEqual(rowInput, new Affine3(
+            51, 52, 53, 54,
+            5, 6, 7, 8,
+            9, 10, 11, 12
+        ))
+        strictEqual(Affine3.setColumn(columnInput, 0, new Vector3(61, 62, 63)), true)
+        deepStrictEqual(columnInput, new Affine3(
+            61, 2, 3, 4,
+            62, 6, 7, 8,
+            63, 10, 11, 12
+        ))
+    })
+
+    test("`Affine3` getters reject invalid indices", () => {
+        const affine = new Affine3(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12
+        )
+
+        throws(() => affine.getRow(3), RangeError)
+        throws(() => Affine3.getColumn(affine, -1), RangeError)
+    })
+
+    test("`Affine3` setters return whether they changed a row or column", () => {
+        const affine = new Affine3(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12
+        )
+        const output = new Affine3(
+            16, 15, 14, 13,
+            12, 11, 10, 9,
+            8, 7, 6, 5
+        )
+        const originalOutput = new Affine3(
+            16, 15, 14, 13,
+            12, 11, 10, 9,
+            8, 7, 6, 5
+        )
+
+        strictEqual(affine.setRow(3, new Vector4(13, 14, 15, 16)), false)
+        strictEqual(affine.setColumn(4, new Vector3(13, 14, 15)), false)
+        strictEqual(affine.setRow(1.5, new Vector4(13, 14, 15, 16)), false)
+        strictEqual(affine.setColumn(1.5, new Vector3(13, 14, 15)), false)
+        strictEqual(Affine3.setRow(affine, 3, new Vector4(13, 14, 15, 16), output), false)
+        deepStrictEqual(output, originalOutput)
+        strictEqual(Affine3.setColumn(affine, 4, new Vector3(13, 14, 15), output), false)
+        deepStrictEqual(output, originalOutput)
+        deepStrictEqual(affine, new Affine3(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12
+        ))
     })
 })
