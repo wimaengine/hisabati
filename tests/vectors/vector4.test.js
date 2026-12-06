@@ -89,6 +89,14 @@ describe("Testing `Vector4`", () => {
         deepStrictEqual(Vector4.magnitude(operand), 5)
     })
 
+    test("`Vector4.minElement` returns the smallest component", () => {
+        strictEqual(Vector4.minElement(new Vector4(5, 3, -9, 1)), -9)
+    })
+
+    test("`Vector4.maxElement` returns the largest component", () => {
+        strictEqual(Vector4.maxElement(new Vector4(5, -6, 2, 11)), 11)
+    })
+
     test("`Vector4.distanceToSquared` operates correctly", () => {
         const from = new Vector4(5, 3, 0, 0)
         const to = new Vector4(10, 15, 0, 0)

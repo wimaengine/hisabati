@@ -322,6 +322,14 @@ export class Vector4 {
     return out
   }
 
+  static minElement(v: Vector4): number {
+    return Math.min(v.x, v.y, v.z, v.w)
+  }
+
+  static maxElement(v: Vector4): number {
+    return Math.max(v.x, v.y, v.z, v.w)
+  }
+
   static multiply(a: Vector4, b: Vector4, out = new Vector4()): Vector4 {
     out.x = a.x * b.x
     out.y = a.y * b.y
