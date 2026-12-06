@@ -97,6 +97,14 @@ describe("Testing `Vector2`", () => {
         strictEqual(Vector2.maxElement(new Vector2(-4, 8)), 8)
     })
 
+    test("`Vector2.elementSum` adds both components", () => {
+        strictEqual(Vector2.elementSum(new Vector2(7, -3)), 4)
+    })
+
+    test("`Vector2.elementProduct` multiplies both components", () => {
+        strictEqual(Vector2.elementProduct(new Vector2(3, -4)), -12)
+    })
+
     test("`Vector2.distanceToSquared` operates correctly", () => {
         const from = new Vector2(5, 3)
         const to = new Vector2(10, 15)
