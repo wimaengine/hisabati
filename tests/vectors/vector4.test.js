@@ -137,6 +137,36 @@ describe("Testing `Vector4`", () => {
         deepStrictEqual(actual, expected)
     })
 
+    test("`Vector4.min` returns the minimum of each component", () => {
+        const left = new Vector4(5, -2, 7, -8)
+        const right = new Vector4(-1, 4, 3, -6)
+        const expected = new Vector4(-1, -2, 3, -8)
+
+        deepStrictEqual(Vector4.min(left, right), expected)
+
+        const out = new Vector4(9, 9, 9, 9)
+
+        strictEqual(Vector4.min(left, right, out), out)
+        deepStrictEqual(out, expected)
+        deepStrictEqual(left, new Vector4(5, -2, 7, -8))
+        deepStrictEqual(right, new Vector4(-1, 4, 3, -6))
+    })
+
+    test("`Vector4.max` returns the maximum of each component", () => {
+        const left = new Vector4(5, -2, 7, -8)
+        const right = new Vector4(-1, 4, 3, -6)
+        const expected = new Vector4(5, 4, 7, -6)
+
+        deepStrictEqual(Vector4.max(left, right), expected)
+
+        const out = new Vector4(9, 9, 9, 9)
+
+        strictEqual(Vector4.max(left, right, out), out)
+        deepStrictEqual(out, expected)
+        deepStrictEqual(left, new Vector4(5, -2, 7, -8))
+        deepStrictEqual(right, new Vector4(-1, 4, 3, -6))
+    })
+
     test("`Vector4.multiply` operates correctly", () => {
         const operand1 = new Vector4(2, 4, 6, 5)
         const operand2 = new Vector4(2, 4, 8, 7)

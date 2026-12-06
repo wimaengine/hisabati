@@ -298,6 +298,30 @@ export class Vector4 {
     return out
   }
 
+  /**
+   * Returns the component-wise minimum of two vectors.
+   */
+  static min(a: Vector4, b: Vector4, out = new Vector4()): Vector4 {
+    out.x = Math.min(a.x, b.x)
+    out.y = Math.min(a.y, b.y)
+    out.z = Math.min(a.z, b.z)
+    out.w = Math.min(a.w, b.w)
+
+    return out
+  }
+
+  /**
+   * Returns the component-wise maximum of two vectors.
+   */
+  static max(a: Vector4, b: Vector4, out = new Vector4()): Vector4 {
+    out.x = Math.max(a.x, b.x)
+    out.y = Math.max(a.y, b.y)
+    out.z = Math.max(a.z, b.z)
+    out.w = Math.max(a.w, b.w)
+
+    return out
+  }
+
   static multiply(a: Vector4, b: Vector4, out = new Vector4()): Vector4 {
     out.x = a.x * b.x
     out.y = a.y * b.y
