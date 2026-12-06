@@ -224,6 +224,52 @@ describe("Testing `Vector4`", () => {
         deepStrictEqual(Vector4.dot(operand1, operand2), 122)
     })
 
+    test("`Vector4.project` projects onto a non-unit diagonal axis", () => {
+        const vector = new Vector4(4, 1, 2, 5)
+        const axis = new Vector4(1, 0, 1, 0)
+
+        deepStrictEqual(Vector4.project(vector, axis), new Vector4(3, 0, 3, 0))
+        deepStrictEqual(vector, new Vector4(4, 1, 2, 5))
+        deepStrictEqual(axis, new Vector4(1, 0, 1, 0))
+    })
+
+    test("`Vector4.project` returns zero for a perpendicular vector", () => {
+        deepStrictEqual(
+            Vector4.project(new Vector4(1, 2, -1, 3), new Vector4(1, 0, 1, 0)),
+            new Vector4(0, 0, 0, 0)
+        )
+    })
+
+    test("`Vector4.project` returns zero for a zero axis", () => {
+        deepStrictEqual(
+            Vector4.project(new Vector4(3, -4, 5, -6), new Vector4(0, 0, 0, 0)),
+            new Vector4(0, 0, 0, 0)
+        )
+    })
+
+    test("`Vector4.unproject` returns the component perpendicular to a diagonal axis", () => {
+        const vector = new Vector4(4, 1, 2, 5)
+        const axis = new Vector4(1, 0, 1, 0)
+
+        deepStrictEqual(Vector4.unproject(vector, axis), new Vector4(1, 1, -1, 5))
+        deepStrictEqual(vector, new Vector4(4, 1, 2, 5))
+        deepStrictEqual(axis, new Vector4(1, 0, 1, 0))
+    })
+
+    test("`Vector4.unproject` returns zero for a vector parallel to the axis", () => {
+        deepStrictEqual(
+            Vector4.unproject(new Vector4(2, 0, 2, 0), new Vector4(1, 0, 1, 0)),
+            new Vector4(0, 0, 0, 0)
+        )
+    })
+
+    test("`Vector4.unproject` returns the vector for a zero axis", () => {
+        deepStrictEqual(
+            Vector4.unproject(new Vector4(3, -4, 5, -6), new Vector4(0, 0, 0, 0)),
+            new Vector4(3, -4, 5, -6)
+        )
+    })
+
     test("`Vector4.lerp` operates correctly", () => {
         const operand1 = new Vector4(10, 10, 10, 50)
         const operand2 = new Vector4(20, 20, 20, 30)

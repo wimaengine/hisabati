@@ -375,6 +375,26 @@ export class Vector4 {
     return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w
   }
 
+  /**
+   * Returns the projection of a vector onto an axis. A zero axis returns zero.
+   */
+  static project(vector: Vector4, axis: Vector4, out = new Vector4()): Vector4 {
+    const axisLengthSquared = Vector4.magnitudeSquared(axis)
+
+    if (axisLengthSquared === 0) return Vector4.set(0, 0, 0, 0, out)
+
+    const multiplier = Vector4.dot(vector, axis) / axisLengthSquared
+    return Vector4.multiplyScalar(axis, multiplier, out)
+  }
+
+  /**
+   * Returns the component perpendicular to an axis. A zero axis returns the vector.
+   */
+  static unproject(vector: Vector4, axis: Vector4, out = new Vector4()): Vector4 {
+    const projection = Vector4.project(vector, axis)
+    return Vector4.subtract(vector, projection, out)
+  }
+
   static lerp(from: Vector4, to: Vector4, t: number, out = new Vector4()): Vector4 {
     out.x = lerp(from.x, to.x, t)
     out.y = lerp(from.y, to.y, t)
