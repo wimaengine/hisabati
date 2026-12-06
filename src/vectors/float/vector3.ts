@@ -36,6 +36,10 @@ export class Vector3 {
     return Vector3.serialize(this)
   }
 
+  map(callback: (value: number, index: number) => number): Vector3 {
+    return Vector3.map(this, callback)
+  }
+
   splat(scalar: number): this {
     Vector3.splat(scalar, this)
 
@@ -138,6 +142,21 @@ export class Vector3 {
     out.x = v1.x
     out.y = v1.y
     out.z = v1.z
+
+    return out
+  }
+
+  /**
+   * Maps a callback over the vector components in x, y, z order.
+   */
+  static map(v: Vector3, callback: (value: number, index: number) => number, out = new Vector3()): Vector3 {
+    const x = v.x
+    const y = v.y
+    const z = v.z
+
+    out.x = callback(x, 0)
+    out.y = callback(y, 1)
+    out.z = callback(z, 2)
 
     return out
   }
