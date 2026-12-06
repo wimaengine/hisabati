@@ -1,4 +1,5 @@
 import { invert } from '../functions'
+import { Vector2 } from '../vectors'
 
 /**
  * Represents a 2x2 matrix.
@@ -57,6 +58,36 @@ export class Matrix2 {
    */
   serialize(): Matrix2Like {
     return Matrix2.serialize(this)
+  }
+
+  /**
+   * Returns the indexed row as a vector (indices are zero-based).
+   */
+  getRow(index: number): Vector2 {
+    return Matrix2.getRow(this, index)
+  }
+
+  /**
+   * Replaces the indexed row with a vector (indices are zero-based).
+   * Returns whether the row was replaced.
+   */
+  setRow(index: number, vector: Vector2): boolean {
+    return Matrix2.setRow(this, index, vector, this)
+  }
+
+  /**
+   * Returns the indexed column as a vector (indices are zero-based).
+   */
+  getColumn(index: number): Vector2 {
+    return Matrix2.getColumn(this, index)
+  }
+
+  /**
+   * Replaces the indexed column with a vector (indices are zero-based).
+   * Returns whether the column was replaced.
+   */
+  setColumn(index: number, vector: Vector2): boolean {
+    return Matrix2.setColumn(this, index, vector, this)
   }
 
   /**
@@ -172,6 +203,80 @@ export class Matrix2 {
     out.d = matrix.d
 
     return out
+  }
+
+  /**
+   * Returns a matrix row as a vector (indices are zero-based).
+   */
+  static getRow(matrix: Matrix2, index: number, out = new Vector2()): Vector2 {
+    switch (index) {
+      case 0: return Vector2.set(matrix.a, matrix.c, out)
+      case 1: return Vector2.set(matrix.b, matrix.d, out)
+      default: throw new RangeError(`Matrix2 row index out of range: ${index}`)
+    }
+  }
+
+  /**
+   * Replaces a matrix row with a vector (indices are zero-based).
+   * Returns whether the row was replaced.
+   */
+  static setRow(matrix: Matrix2, index: number, vector: Vector2, out = matrix): boolean {
+    if (!Number.isInteger(index) || index < 0 || index > 1) {
+      return false
+    }
+
+    const { x, y } = vector
+    Matrix2.copy(matrix, out)
+
+    switch (index) {
+      case 0:
+        out.a = x
+        out.c = y
+        break
+      case 1:
+        out.b = x
+        out.d = y
+        break
+    }
+
+    return true
+  }
+
+  /**
+   * Returns a matrix column as a vector (indices are zero-based).
+   */
+  static getColumn(matrix: Matrix2, index: number, out = new Vector2()): Vector2 {
+    switch (index) {
+      case 0: return Vector2.set(matrix.a, matrix.b, out)
+      case 1: return Vector2.set(matrix.c, matrix.d, out)
+      default: throw new RangeError(`Matrix2 column index out of range: ${index}`)
+    }
+  }
+
+  /**
+   * Replaces a matrix column with a vector (indices are zero-based).
+   * Returns whether the column was replaced.
+   */
+  static setColumn(matrix: Matrix2, index: number, vector: Vector2, out = matrix): boolean {
+    if (!Number.isInteger(index) || index < 0 || index > 1) {
+      return false
+    }
+
+    const { x, y } = vector
+    Matrix2.copy(matrix, out)
+
+    switch (index) {
+      case 0:
+        out.a = x
+        out.b = y
+        break
+      case 1:
+        out.c = x
+        out.d = y
+        break
+    }
+
+    return true
   }
 
   /**

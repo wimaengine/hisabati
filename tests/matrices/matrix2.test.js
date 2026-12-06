@@ -1,6 +1,6 @@
 import { test, describe } from "node:test";
-import { deepStrictEqual, strictEqual } from "node:assert";
-import { Matrix2 } from "../../dist/index.module.js";
+import { deepStrictEqual, strictEqual, throws } from "node:assert";
+import { Matrix2, Vector2 } from "../../dist/index.module.js";
 
 describe("Testing `Matrix2`", () => {
     test('`Matrix2` default constructor is identity', () => {
@@ -298,5 +298,79 @@ describe("Testing `Matrix2`", () => {
             0, 0
         )
         deepStrictEqual(Matrix2.Zero, expected)
+    })
+
+    test("`Matrix2.getRow` and `getColumn` return indexed vectors", () => {
+        const matrix = new Matrix2(1, 2, 3, 4)
+
+        deepStrictEqual(matrix.getRow(0), new Vector2(1, 2))
+        deepStrictEqual(matrix.getRow(1), new Vector2(3, 4))
+        deepStrictEqual(matrix.getColumn(0), new Vector2(1, 3))
+        deepStrictEqual(matrix.getColumn(1), new Vector2(2, 4))
+
+        const rowOut = new Vector2()
+        const columnOut = new Vector2()
+
+        strictEqual(Matrix2.getRow(matrix, 1, rowOut), rowOut)
+        deepStrictEqual(rowOut, new Vector2(3, 4))
+        strictEqual(Matrix2.getColumn(matrix, 0, columnOut), columnOut)
+        deepStrictEqual(columnOut, new Vector2(1, 3))
+    })
+
+    test("`Matrix2.setRow` and `setColumn` replace each indexed vector", () => {
+        const rows = new Matrix2(1, 2, 3, 4)
+
+        strictEqual(rows.setRow(0, new Vector2(11, 12)), true)
+        strictEqual(rows.setRow(1, new Vector2(13, 14)), true)
+        deepStrictEqual(rows, new Matrix2(11, 12, 13, 14))
+
+        const columns = new Matrix2(1, 2, 3, 4)
+
+        strictEqual(columns.setColumn(0, new Vector2(21, 22)), true)
+        strictEqual(columns.setColumn(1, new Vector2(23, 24)), true)
+        deepStrictEqual(columns, new Matrix2(21, 23, 22, 24))
+    })
+
+    test("`Matrix2` static row and column setters copy into the output", () => {
+        const source = new Matrix2(1, 2, 3, 4)
+        const rowOut = new Matrix2()
+        const columnOut = new Matrix2()
+
+        strictEqual(Matrix2.setRow(source, 1, new Vector2(31, 32), rowOut), true)
+        deepStrictEqual(rowOut, new Matrix2(1, 2, 31, 32))
+        strictEqual(Matrix2.setColumn(source, 1, new Vector2(41, 42), columnOut), true)
+        deepStrictEqual(columnOut, new Matrix2(1, 41, 3, 42))
+        deepStrictEqual(source, new Matrix2(1, 2, 3, 4))
+
+        const rowInput = new Matrix2(1, 2, 3, 4)
+        const columnInput = new Matrix2(1, 2, 3, 4)
+
+        strictEqual(Matrix2.setRow(rowInput, 0, new Vector2(51, 52)), true)
+        deepStrictEqual(rowInput, new Matrix2(51, 52, 3, 4))
+        strictEqual(Matrix2.setColumn(columnInput, 0, new Vector2(61, 62)), true)
+        deepStrictEqual(columnInput, new Matrix2(61, 2, 62, 4))
+    })
+
+    test("`Matrix2` getters reject invalid indices", () => {
+        const matrix = new Matrix2(1, 2, 3, 4)
+
+        throws(() => matrix.getRow(2), RangeError)
+        throws(() => Matrix2.getColumn(matrix, -1), RangeError)
+    })
+
+    test("`Matrix2` setters return whether they changed a row or column", () => {
+        const matrix = new Matrix2(1, 2, 3, 4)
+        const output = new Matrix2(9, 8, 7, 6)
+        const originalOutput = new Matrix2(9, 8, 7, 6)
+
+        strictEqual(matrix.setRow(2, new Vector2(5, 6)), false)
+        strictEqual(matrix.setColumn(2, new Vector2(5, 6)), false)
+        strictEqual(matrix.setRow(0.5, new Vector2(5, 6)), false)
+        strictEqual(matrix.setColumn(0.5, new Vector2(5, 6)), false)
+        strictEqual(Matrix2.setRow(matrix, 2, new Vector2(5, 6), output), false)
+        deepStrictEqual(output, originalOutput)
+        strictEqual(Matrix2.setColumn(matrix, 2, new Vector2(5, 6), output), false)
+        deepStrictEqual(output, originalOutput)
+        deepStrictEqual(matrix, new Matrix2(1, 2, 3, 4))
     })
 })
