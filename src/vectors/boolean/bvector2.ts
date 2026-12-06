@@ -10,10 +10,55 @@ export class BVector2 {
   }
 
   /**
+   * Returns true when both components are true.
+   */
+  all(): boolean {
+    return BVector2.all(this)
+  }
+
+  /**
+   * Returns true when either component is true.
+   */
+  any(): boolean {
+    return BVector2.any(this)
+  }
+
+  /**
+   * Returns a vector with each component negated.
+   */
+  not(): BVector2 {
+    return BVector2.not(this)
+  }
+
+  /**
    * Serializes this boolean vector.
    */
   serialize(): BVector2Like {
     return BVector2.serialize(this)
+  }
+
+  /**
+   * Returns true when both components of a boolean vector are true.
+   */
+  static all(vector: BVector2): boolean {
+    return vector.x && vector.y
+  }
+
+  /**
+   * Returns true when either component of a boolean vector is true.
+   */
+  static any(vector: BVector2): boolean {
+    return vector.x || vector.y
+  }
+
+  /**
+   * Negates each component of a boolean vector.
+   */
+  static not(vector: BVector2, out = new BVector2()): BVector2 {
+    out.x = !vector.x
+    out.y = !vector.y
+
+    return out
   }
 
   /**
