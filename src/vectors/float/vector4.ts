@@ -68,6 +68,10 @@ export class Vector4 {
     return Vector4.setMagnitude(this, length)
   }
 
+  clampMagnitude(min: number, max: number): Vector4 {
+    return Vector4.clampMagnitude(this, min, max)
+  }
+
   add(v: Vector4): Vector4 {
     return Vector4.add(this, v)
   }
@@ -114,6 +118,10 @@ export class Vector4 {
 
   equals(v: Vector4): boolean {
     return Vector4.equal(this, v)
+  }
+
+  fuzzyEquals(v: Vector4, tolerance: number): boolean {
+    return Vector4.fuzzyEqual(this, v, tolerance)
   }
 
   static set(x: number, y: number, z: number, w: number, out = new Vector4()): Vector4 {

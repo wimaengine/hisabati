@@ -70,6 +70,10 @@ export class Vector2 {
     return Vector2.setMagnitude(this, length)
   }
 
+  clampMagnitude(min: number, max: number): Vector2 {
+    return Vector2.clampMagnitude(this, min, max)
+  }
+
   add(v: Vector2): Vector2 {
     return Vector2.add(this, v)
   }
@@ -120,6 +124,10 @@ export class Vector2 {
 
   equals(v: Vector2): boolean {
     return Vector2.equal(this, v)
+  }
+
+  fuzzyEquals(v: Vector2, tolerance: number): boolean {
+    return Vector2.fuzzyEqual(this, v, tolerance)
   }
 
   static set(x: number, y: number, out = new Vector2()): Vector2 {
@@ -215,7 +223,7 @@ export class Vector2 {
     return out
   }
 
-  static clampMagnitude(v: Vector2, min: number, max: number, out: Vector2): Vector2 {
+  static clampMagnitude(v: Vector2, min: number, max: number, out = new Vector2()): Vector2 {
     if (this.equal(v, this.Zero)) return this.copy(v, out)
 
     const length = this.magnitude(v)
