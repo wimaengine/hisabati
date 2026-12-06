@@ -98,6 +98,36 @@ export class Matrix3 {
   }
 
   /**
+   * Returns the indexed row as a vector (indices are zero-based).
+   */
+  getRow(index: number): Vector3 {
+    return Matrix3.getRow(this, index)
+  }
+
+  /**
+   * Replaces the indexed row with a vector (indices are zero-based).
+   * Returns whether the row was replaced.
+   */
+  setRow(index: number, vector: Vector3): boolean {
+    return Matrix3.setRow(this, index, vector, this)
+  }
+
+  /**
+   * Returns the indexed column as a vector (indices are zero-based).
+   */
+  getColumn(index: number): Vector3 {
+    return Matrix3.getColumn(this, index)
+  }
+
+  /**
+   * Replaces the indexed column with a vector (indices are zero-based).
+   * Returns whether the column was replaced.
+   */
+  setColumn(index: number, vector: Vector3): boolean {
+    return Matrix3.setColumn(this, index, vector, this)
+  }
+
+  /**
    * Transposes this matrix in place.
    */
   transpose(): Matrix3 {
@@ -231,6 +261,96 @@ export class Matrix3 {
     out.i = matrix.i
 
     return out
+  }
+
+  /**
+   * Returns a matrix row as a vector (indices are zero-based).
+   */
+  static getRow(matrix: Matrix3, index: number, out = new Vector3()): Vector3 {
+    switch (index) {
+      case 0: return Vector3.set(matrix.a, matrix.d, matrix.g, out)
+      case 1: return Vector3.set(matrix.b, matrix.e, matrix.h, out)
+      case 2: return Vector3.set(matrix.c, matrix.f, matrix.i, out)
+      default: throw new RangeError(`Matrix3 row index out of range: ${index}`)
+    }
+  }
+
+  /**
+   * Replaces a matrix row with a vector (indices are zero-based).
+   * Returns whether the row was replaced.
+   */
+  static setRow(matrix: Matrix3, index: number, vector: Vector3, out = matrix): boolean {
+    if (!Number.isInteger(index) || index < 0 || index > 2) {
+      return false
+    }
+
+    const { x, y, z } = vector
+    Matrix3.copy(matrix, out)
+
+    switch (index) {
+      case 0:
+        out.a = x
+        out.d = y
+        out.g = z
+        break
+      case 1:
+        out.b = x
+        out.e = y
+        out.h = z
+        break
+      case 2:
+        out.c = x
+        out.f = y
+        out.i = z
+        break
+    }
+
+    return true
+  }
+
+  /**
+   * Returns a matrix column as a vector (indices are zero-based).
+   */
+  static getColumn(matrix: Matrix3, index: number, out = new Vector3()): Vector3 {
+    switch (index) {
+      case 0: return Vector3.set(matrix.a, matrix.b, matrix.c, out)
+      case 1: return Vector3.set(matrix.d, matrix.e, matrix.f, out)
+      case 2: return Vector3.set(matrix.g, matrix.h, matrix.i, out)
+      default: throw new RangeError(`Matrix3 column index out of range: ${index}`)
+    }
+  }
+
+  /**
+   * Replaces a matrix column with a vector (indices are zero-based).
+   * Returns whether the column was replaced.
+   */
+  static setColumn(matrix: Matrix3, index: number, vector: Vector3, out = matrix): boolean {
+    if (!Number.isInteger(index) || index < 0 || index > 2) {
+      return false
+    }
+
+    const { x, y, z } = vector
+    Matrix3.copy(matrix, out)
+
+    switch (index) {
+      case 0:
+        out.a = x
+        out.b = y
+        out.c = z
+        break
+      case 1:
+        out.d = x
+        out.e = y
+        out.f = z
+        break
+      case 2:
+        out.g = x
+        out.h = y
+        out.i = z
+        break
+    }
+
+    return true
   }
 
   /**

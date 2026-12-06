@@ -1,6 +1,6 @@
 import { test, describe } from "node:test";
-import { deepStrictEqual, strictEqual } from "node:assert";
-import { Matrix3 } from "../../dist/index.module.js";
+import { deepStrictEqual, strictEqual, throws } from "node:assert";
+import { Matrix3, Vector3 } from "../../dist/index.module.js";
 
 describe("Testing `Matrix3`", () => {
     test('`Matrix3` default constructor is identity', () => {
@@ -338,5 +338,155 @@ describe("Testing `Matrix3`", () => {
             0, 0, 0
         )
         deepStrictEqual(Matrix3.Zero, expected)
+    })
+
+    test("`Matrix3.getRow` and `getColumn` return indexed vectors", () => {
+        const matrix = new Matrix3(
+            1, 2, 3,
+            4, 5, 6,
+            7, 8, 9
+        )
+
+        deepStrictEqual(matrix.getRow(0), new Vector3(1, 2, 3))
+        deepStrictEqual(matrix.getRow(1), new Vector3(4, 5, 6))
+        deepStrictEqual(matrix.getRow(2), new Vector3(7, 8, 9))
+        deepStrictEqual(matrix.getColumn(0), new Vector3(1, 4, 7))
+        deepStrictEqual(matrix.getColumn(1), new Vector3(2, 5, 8))
+        deepStrictEqual(matrix.getColumn(2), new Vector3(3, 6, 9))
+
+        const rowOut = new Vector3()
+        const columnOut = new Vector3()
+
+        strictEqual(Matrix3.getRow(matrix, 2, rowOut), rowOut)
+        deepStrictEqual(rowOut, new Vector3(7, 8, 9))
+        strictEqual(Matrix3.getColumn(matrix, 1, columnOut), columnOut)
+        deepStrictEqual(columnOut, new Vector3(2, 5, 8))
+    })
+
+    test("`Matrix3.setRow` and `setColumn` replace each indexed vector", () => {
+        const rows = new Matrix3(
+            1, 2, 3,
+            4, 5, 6,
+            7, 8, 9
+        )
+
+        strictEqual(rows.setRow(0, new Vector3(11, 12, 13)), true)
+        strictEqual(rows.setRow(1, new Vector3(14, 15, 16)), true)
+        strictEqual(rows.setRow(2, new Vector3(17, 18, 19)), true)
+        deepStrictEqual(rows, new Matrix3(
+            11, 12, 13,
+            14, 15, 16,
+            17, 18, 19
+        ))
+
+        const columns = new Matrix3(
+            1, 2, 3,
+            4, 5, 6,
+            7, 8, 9
+        )
+
+        strictEqual(columns.setColumn(0, new Vector3(21, 22, 23)), true)
+        strictEqual(columns.setColumn(1, new Vector3(24, 25, 26)), true)
+        strictEqual(columns.setColumn(2, new Vector3(27, 28, 29)), true)
+        deepStrictEqual(columns, new Matrix3(
+            21, 24, 27,
+            22, 25, 28,
+            23, 26, 29
+        ))
+    })
+
+    test("`Matrix3` static row and column setters copy into the output", () => {
+        const source = new Matrix3(
+            1, 2, 3,
+            4, 5, 6,
+            7, 8, 9
+        )
+        const rowOut = new Matrix3()
+        const columnOut = new Matrix3()
+
+        strictEqual(Matrix3.setRow(source, 1, new Vector3(31, 32, 33), rowOut), true)
+        deepStrictEqual(rowOut, new Matrix3(
+            1, 2, 3,
+            31, 32, 33,
+            7, 8, 9
+        ))
+        strictEqual(Matrix3.setColumn(source, 2, new Vector3(41, 42, 43), columnOut), true)
+        deepStrictEqual(columnOut, new Matrix3(
+            1, 2, 41,
+            4, 5, 42,
+            7, 8, 43
+        ))
+        deepStrictEqual(source, new Matrix3(
+            1, 2, 3,
+            4, 5, 6,
+            7, 8, 9
+        ))
+
+        const rowInput = new Matrix3(
+            1, 2, 3,
+            4, 5, 6,
+            7, 8, 9
+        )
+        const columnInput = new Matrix3(
+            1, 2, 3,
+            4, 5, 6,
+            7, 8, 9
+        )
+
+        strictEqual(Matrix3.setRow(rowInput, 0, new Vector3(51, 52, 53)), true)
+        deepStrictEqual(rowInput, new Matrix3(
+            51, 52, 53,
+            4, 5, 6,
+            7, 8, 9
+        ))
+        strictEqual(Matrix3.setColumn(columnInput, 0, new Vector3(61, 62, 63)), true)
+        deepStrictEqual(columnInput, new Matrix3(
+            61, 2, 3,
+            62, 5, 6,
+            63, 8, 9
+        ))
+    })
+
+    test("`Matrix3` getters reject invalid indices", () => {
+        const matrix = new Matrix3(
+            1, 2, 3,
+            4, 5, 6,
+            7, 8, 9
+        )
+
+        throws(() => matrix.getRow(3), RangeError)
+        throws(() => Matrix3.getColumn(matrix, -1), RangeError)
+    })
+
+    test("`Matrix3` setters return whether they changed a row or column", () => {
+        const matrix = new Matrix3(
+            1, 2, 3,
+            4, 5, 6,
+            7, 8, 9
+        )
+        const output = new Matrix3(
+            9, 8, 7,
+            6, 5, 4,
+            3, 2, 1
+        )
+        const originalOutput = new Matrix3(
+            9, 8, 7,
+            6, 5, 4,
+            3, 2, 1
+        )
+
+        strictEqual(matrix.setRow(3, new Vector3(10, 11, 12)), false)
+        strictEqual(matrix.setColumn(3, new Vector3(10, 11, 12)), false)
+        strictEqual(matrix.setRow(1.5, new Vector3(10, 11, 12)), false)
+        strictEqual(matrix.setColumn(1.5, new Vector3(10, 11, 12)), false)
+        strictEqual(Matrix3.setRow(matrix, 3, new Vector3(10, 11, 12), output), false)
+        deepStrictEqual(output, originalOutput)
+        strictEqual(Matrix3.setColumn(matrix, 3, new Vector3(10, 11, 12), output), false)
+        deepStrictEqual(output, originalOutput)
+        deepStrictEqual(matrix, new Matrix3(
+            1, 2, 3,
+            4, 5, 6,
+            7, 8, 9
+        ))
     })
 })
