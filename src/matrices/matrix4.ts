@@ -1,4 +1,5 @@
 import { invert } from '../functions'
+import { Vector4 } from '../vectors'
 
 /**
  * Represents a 4x4 square matrix.
@@ -184,6 +185,36 @@ export class Matrix4 {
   }
 
   /**
+   * Returns the indexed row as a vector (indices are zero-based).
+   */
+  getRow(index: number): Vector4 {
+    return Matrix4.getRow(this, index)
+  }
+
+  /**
+   * Replaces the indexed row with a vector (indices are zero-based).
+   * Returns whether the row was replaced.
+   */
+  setRow(index: number, vector: Vector4): boolean {
+    return Matrix4.setRow(this, index, vector, this)
+  }
+
+  /**
+   * Returns the indexed column as a vector (indices are zero-based).
+   */
+  getColumn(index: number): Vector4 {
+    return Matrix4.getColumn(this, index)
+  }
+
+  /**
+   * Replaces the indexed column with a vector (indices are zero-based).
+   * Returns whether the column was replaced.
+   */
+  setColumn(index: number, vector: Vector4): boolean {
+    return Matrix4.setColumn(this, index, vector, this)
+  }
+
+  /**
    * Transposes this matrix in place.
    */
   transpose(): Matrix4 {
@@ -338,6 +369,116 @@ export class Matrix4 {
     out.p = matrix.p
 
     return out
+  }
+
+  /**
+   * Returns a matrix row as a vector (indices are zero-based).
+   */
+  static getRow(matrix: Matrix4, index: number, out = new Vector4()): Vector4 {
+    switch (index) {
+      case 0: return Vector4.set(matrix.a, matrix.e, matrix.i, matrix.m, out)
+      case 1: return Vector4.set(matrix.b, matrix.f, matrix.j, matrix.n, out)
+      case 2: return Vector4.set(matrix.c, matrix.g, matrix.k, matrix.o, out)
+      case 3: return Vector4.set(matrix.d, matrix.h, matrix.l, matrix.p, out)
+      default: throw new RangeError(`Matrix4 row index out of range: ${index}`)
+    }
+  }
+
+  /**
+   * Replaces a matrix row with a vector (indices are zero-based).
+   * Returns whether the row was replaced.
+   */
+  static setRow(matrix: Matrix4, index: number, vector: Vector4, out = matrix): boolean {
+    if (!Number.isInteger(index) || index < 0 || index > 3) {
+      return false
+    }
+
+    const { x, y, z, w } = vector
+    Matrix4.copy(matrix, out)
+
+    switch (index) {
+      case 0:
+        out.a = x
+        out.e = y
+        out.i = z
+        out.m = w
+        break
+      case 1:
+        out.b = x
+        out.f = y
+        out.j = z
+        out.n = w
+        break
+      case 2:
+        out.c = x
+        out.g = y
+        out.k = z
+        out.o = w
+        break
+      case 3:
+        out.d = x
+        out.h = y
+        out.l = z
+        out.p = w
+        break
+    }
+
+    return true
+  }
+
+  /**
+   * Returns a matrix column as a vector (indices are zero-based).
+   */
+  static getColumn(matrix: Matrix4, index: number, out = new Vector4()): Vector4 {
+    switch (index) {
+      case 0: return Vector4.set(matrix.a, matrix.b, matrix.c, matrix.d, out)
+      case 1: return Vector4.set(matrix.e, matrix.f, matrix.g, matrix.h, out)
+      case 2: return Vector4.set(matrix.i, matrix.j, matrix.k, matrix.l, out)
+      case 3: return Vector4.set(matrix.m, matrix.n, matrix.o, matrix.p, out)
+      default: throw new RangeError(`Matrix4 column index out of range: ${index}`)
+    }
+  }
+
+  /**
+   * Replaces a matrix column with a vector (indices are zero-based).
+   * Returns whether the column was replaced.
+   */
+  static setColumn(matrix: Matrix4, index: number, vector: Vector4, out = matrix): boolean {
+    if (!Number.isInteger(index) || index < 0 || index > 3) {
+      return false
+    }
+
+    const { x, y, z, w } = vector
+    Matrix4.copy(matrix, out)
+
+    switch (index) {
+      case 0:
+        out.a = x
+        out.b = y
+        out.c = z
+        out.d = w
+        break
+      case 1:
+        out.e = x
+        out.f = y
+        out.g = z
+        out.h = w
+        break
+      case 2:
+        out.i = x
+        out.j = y
+        out.k = z
+        out.l = w
+        break
+      case 3:
+        out.m = x
+        out.n = y
+        out.o = z
+        out.p = w
+        break
+    }
+
+    return true
   }
 
   /**

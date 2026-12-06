@@ -1,6 +1,6 @@
 import { test, describe, todo } from "node:test";
-import { deepStrictEqual, strictEqual } from "node:assert";
-import { Matrix4 } from "../../dist/index.module.js"
+import { deepStrictEqual, strictEqual, throws } from "node:assert";
+import { Matrix4, Vector4 } from "../../dist/index.module.js"
 describe("Testing `Matrix4`", () => {
     test('`Matrix4` default constructor is identity', () => {
         const actual = new Matrix4()
@@ -377,5 +377,177 @@ describe("Testing `Matrix4`", () => {
             0, 0, 0, 0
         )
         deepStrictEqual(Matrix4.Zero, expected)
+    })
+
+    test("`Matrix4.getRow` and `getColumn` return indexed vectors", () => {
+        const matrix = new Matrix4(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12,
+            13, 14, 15, 16
+        )
+
+        deepStrictEqual(matrix.getRow(0), new Vector4(1, 2, 3, 4))
+        deepStrictEqual(matrix.getRow(1), new Vector4(5, 6, 7, 8))
+        deepStrictEqual(matrix.getRow(2), new Vector4(9, 10, 11, 12))
+        deepStrictEqual(matrix.getRow(3), new Vector4(13, 14, 15, 16))
+        deepStrictEqual(matrix.getColumn(0), new Vector4(1, 5, 9, 13))
+        deepStrictEqual(matrix.getColumn(1), new Vector4(2, 6, 10, 14))
+        deepStrictEqual(matrix.getColumn(2), new Vector4(3, 7, 11, 15))
+        deepStrictEqual(matrix.getColumn(3), new Vector4(4, 8, 12, 16))
+
+        const rowOut = new Vector4()
+        const columnOut = new Vector4()
+
+        strictEqual(Matrix4.getRow(matrix, 3, rowOut), rowOut)
+        deepStrictEqual(rowOut, new Vector4(13, 14, 15, 16))
+        strictEqual(Matrix4.getColumn(matrix, 2, columnOut), columnOut)
+        deepStrictEqual(columnOut, new Vector4(3, 7, 11, 15))
+    })
+
+    test("`Matrix4.setRow` and `setColumn` replace each indexed vector", () => {
+        const rows = new Matrix4(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12,
+            13, 14, 15, 16
+        )
+
+        strictEqual(rows.setRow(0, new Vector4(21, 22, 23, 24)), true)
+        strictEqual(rows.setRow(1, new Vector4(25, 26, 27, 28)), true)
+        strictEqual(rows.setRow(2, new Vector4(29, 30, 31, 32)), true)
+        strictEqual(rows.setRow(3, new Vector4(33, 34, 35, 36)), true)
+        deepStrictEqual(rows, new Matrix4(
+            21, 22, 23, 24,
+            25, 26, 27, 28,
+            29, 30, 31, 32,
+            33, 34, 35, 36
+        ))
+
+        const columns = new Matrix4(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12,
+            13, 14, 15, 16
+        )
+
+        strictEqual(columns.setColumn(0, new Vector4(41, 42, 43, 44)), true)
+        strictEqual(columns.setColumn(1, new Vector4(45, 46, 47, 48)), true)
+        strictEqual(columns.setColumn(2, new Vector4(49, 50, 51, 52)), true)
+        strictEqual(columns.setColumn(3, new Vector4(53, 54, 55, 56)), true)
+        deepStrictEqual(columns, new Matrix4(
+            41, 45, 49, 53,
+            42, 46, 50, 54,
+            43, 47, 51, 55,
+            44, 48, 52, 56
+        ))
+    })
+
+    test("`Matrix4` static row and column setters copy into the output", () => {
+        const source = new Matrix4(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12,
+            13, 14, 15, 16
+        )
+        const rowOut = new Matrix4()
+        const columnOut = new Matrix4()
+
+        strictEqual(Matrix4.setRow(source, 2, new Vector4(31, 32, 33, 34), rowOut), true)
+        deepStrictEqual(rowOut, new Matrix4(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            31, 32, 33, 34,
+            13, 14, 15, 16
+        ))
+        strictEqual(Matrix4.setColumn(source, 3, new Vector4(41, 42, 43, 44), columnOut), true)
+        deepStrictEqual(columnOut, new Matrix4(
+            1, 2, 3, 41,
+            5, 6, 7, 42,
+            9, 10, 11, 43,
+            13, 14, 15, 44
+        ))
+        deepStrictEqual(source, new Matrix4(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12,
+            13, 14, 15, 16
+        ))
+
+        const rowInput = new Matrix4(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12,
+            13, 14, 15, 16
+        )
+        const columnInput = new Matrix4(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12,
+            13, 14, 15, 16
+        )
+
+        strictEqual(Matrix4.setRow(rowInput, 0, new Vector4(51, 52, 53, 54)), true)
+        deepStrictEqual(rowInput, new Matrix4(
+            51, 52, 53, 54,
+            5, 6, 7, 8,
+            9, 10, 11, 12,
+            13, 14, 15, 16
+        ))
+        strictEqual(Matrix4.setColumn(columnInput, 0, new Vector4(61, 62, 63, 64)), true)
+        deepStrictEqual(columnInput, new Matrix4(
+            61, 2, 3, 4,
+            62, 6, 7, 8,
+            63, 10, 11, 12,
+            64, 14, 15, 16
+        ))
+    })
+
+    test("`Matrix4` getters reject invalid indices", () => {
+        const matrix = new Matrix4(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12,
+            13, 14, 15, 16
+        )
+
+        throws(() => matrix.getRow(4), RangeError)
+        throws(() => Matrix4.getColumn(matrix, -1), RangeError)
+    })
+
+    test("`Matrix4` setters return whether they changed a row or column", () => {
+        const matrix = new Matrix4(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12,
+            13, 14, 15, 16
+        )
+        const output = new Matrix4(
+            16, 15, 14, 13,
+            12, 11, 10, 9,
+            8, 7, 6, 5,
+            4, 3, 2, 1
+        )
+        const originalOutput = new Matrix4(
+            16, 15, 14, 13,
+            12, 11, 10, 9,
+            8, 7, 6, 5,
+            4, 3, 2, 1
+        )
+
+        strictEqual(matrix.setRow(4, new Vector4(17, 18, 19, 20)), false)
+        strictEqual(matrix.setColumn(4, new Vector4(17, 18, 19, 20)), false)
+        strictEqual(matrix.setRow(2.5, new Vector4(17, 18, 19, 20)), false)
+        strictEqual(matrix.setColumn(2.5, new Vector4(17, 18, 19, 20)), false)
+        strictEqual(Matrix4.setRow(matrix, 4, new Vector4(17, 18, 19, 20), output), false)
+        deepStrictEqual(output, originalOutput)
+        strictEqual(Matrix4.setColumn(matrix, 4, new Vector4(17, 18, 19, 20), output), false)
+        deepStrictEqual(output, originalOutput)
+        deepStrictEqual(matrix, new Matrix4(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12,
+            13, 14, 15, 16
+        ))
     })
 })
