@@ -137,6 +137,36 @@ describe("Testing `Vector3`", () => {
         deepStrictEqual(actual, expected)
     })
 
+    test("`Vector3.min` returns the minimum of each component", () => {
+        const left = new Vector3(5, -2, 7)
+        const right = new Vector3(-1, 4, 3)
+        const expected = new Vector3(-1, -2, 3)
+
+        deepStrictEqual(Vector3.min(left, right), expected)
+
+        const out = new Vector3(9, 9, 9)
+
+        strictEqual(Vector3.min(left, right, out), out)
+        deepStrictEqual(out, expected)
+        deepStrictEqual(left, new Vector3(5, -2, 7))
+        deepStrictEqual(right, new Vector3(-1, 4, 3))
+    })
+
+    test("`Vector3.max` returns the maximum of each component", () => {
+        const left = new Vector3(5, -2, 7)
+        const right = new Vector3(-1, 4, 3)
+        const expected = new Vector3(5, 4, 7)
+
+        deepStrictEqual(Vector3.max(left, right), expected)
+
+        const out = new Vector3(9, 9, 9)
+
+        strictEqual(Vector3.max(left, right, out), out)
+        deepStrictEqual(out, expected)
+        deepStrictEqual(left, new Vector3(5, -2, 7))
+        deepStrictEqual(right, new Vector3(-1, 4, 3))
+    })
+
     test("`Vector3.multiply` operates correctly", () => {
         const operand1 = new Vector3(2, 4, 6)
         const operand2 = new Vector3(2, 4, 8)
