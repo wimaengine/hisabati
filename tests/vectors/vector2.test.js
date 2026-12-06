@@ -224,6 +224,52 @@ describe("Testing `Vector2`", () => {
         deepStrictEqual(Vector2.dot(operand1,operand2), 11)
     })
 
+    test("`Vector2.project` projects onto a non-unit diagonal axis", () => {
+        const vector = new Vector2(5, 1)
+        const axis = new Vector2(1, 1)
+
+        deepStrictEqual(Vector2.project(vector, axis), new Vector2(3, 3))
+        deepStrictEqual(vector, new Vector2(5, 1))
+        deepStrictEqual(axis, new Vector2(1, 1))
+    })
+
+    test("`Vector2.project` returns zero for a perpendicular vector", () => {
+        deepStrictEqual(
+            Vector2.project(new Vector2(1, -1), new Vector2(2, 2)),
+            new Vector2(0, 0)
+        )
+    })
+
+    test("`Vector2.project` returns zero for a zero axis", () => {
+        deepStrictEqual(
+            Vector2.project(new Vector2(3, -4), new Vector2(0, 0)),
+            new Vector2(0, 0)
+        )
+    })
+
+    test("`Vector2.unproject` returns the component perpendicular to a diagonal axis", () => {
+        const vector = new Vector2(5, 1)
+        const axis = new Vector2(1, 1)
+
+        deepStrictEqual(Vector2.unproject(vector, axis), new Vector2(2, -2))
+        deepStrictEqual(vector, new Vector2(5, 1))
+        deepStrictEqual(axis, new Vector2(1, 1))
+    })
+
+    test("`Vector2.unproject` returns zero for a vector parallel to the axis", () => {
+        deepStrictEqual(
+            Vector2.unproject(new Vector2(6, 6), new Vector2(1, 1)),
+            new Vector2(0, 0)
+        )
+    })
+
+    test("`Vector2.unproject` returns the vector for a zero axis", () => {
+        deepStrictEqual(
+            Vector2.unproject(new Vector2(3, -4), new Vector2(0, 0)),
+            new Vector2(3, -4)
+        )
+    })
+
     test("`Vector2.cross` operates correctly", () => {
         const operand1 = new Vector2(1, 2)
         const operand2 = new Vector2(3, 4)
