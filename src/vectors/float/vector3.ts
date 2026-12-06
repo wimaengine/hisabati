@@ -356,6 +356,26 @@ export class Vector3 {
     return v1.x * v2.x + v1.y * v2.y + v1.z * v2.z
   }
 
+  /**
+   * Returns the projection of a vector onto an axis. A zero axis returns zero.
+   */
+  static project(vector: Vector3, axis: Vector3, out = new Vector3()): Vector3 {
+    const axisLengthSquared = Vector3.magnitudeSquared(axis)
+
+    if (axisLengthSquared === 0) return Vector3.set(0, 0, 0, out)
+
+    const multiplier = Vector3.dot(vector, axis) / axisLengthSquared
+    return Vector3.multiplyScalar(axis, multiplier, out)
+  }
+
+  /**
+   * Returns the component perpendicular to an axis. A zero axis returns the vector.
+   */
+  static unproject(vector: Vector3, axis: Vector3, out = new Vector3()): Vector3 {
+    const projection = Vector3.project(vector, axis)
+    return Vector3.subtract(vector, projection, out)
+  }
+
   static cross(a: Vector3, b: Vector3, out = new Vector3()): Vector3 {
     const ax = a.x
     const ay = a.y
