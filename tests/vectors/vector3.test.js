@@ -97,6 +97,14 @@ describe("Testing `Vector3`", () => {
         strictEqual(Vector3.maxElement(new Vector3(4, -8, 6)), 6)
     })
 
+    test("`Vector3.elementSum` adds all three components", () => {
+        strictEqual(Vector3.elementSum(new Vector3(-4, 7, 2)), 5)
+    })
+
+    test("`Vector3.elementProduct` multiplies all three components", () => {
+        strictEqual(Vector3.elementProduct(new Vector3(-2, 3, 5)), -30)
+    })
+
     test("`Vector3.distanceToSquared` operates correctly", () => {
         const from = new Vector3(5, 3, 0)
         const to = new Vector3(10, 15, 0)

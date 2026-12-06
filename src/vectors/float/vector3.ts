@@ -316,6 +316,14 @@ export class Vector3 {
     return Math.max(v.x, v.y, v.z)
   }
 
+  static elementSum(v: Vector3): number {
+    return v.x + v.y + v.z
+  }
+
+  static elementProduct(v: Vector3): number {
+    return v.x * v.y * v.z
+  }
+
   static multiply(v1: Vector3, v2: Vector3, out = new Vector3()): Vector3 {
     out.x = v1.x * v2.x
     out.y = v1.y * v2.y
