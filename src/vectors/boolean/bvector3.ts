@@ -13,10 +13,56 @@ export class BVector3 {
   }
 
   /**
+   * Returns true when all components are true.
+   */
+  all(): boolean {
+    return BVector3.all(this)
+  }
+
+  /**
+   * Returns true when at least one component is true.
+   */
+  any(): boolean {
+    return BVector3.any(this)
+  }
+
+  /**
+   * Returns a vector with each component negated.
+   */
+  not(): BVector3 {
+    return BVector3.not(this)
+  }
+
+  /**
    * Serializes this boolean vector.
    */
   serialize(): BVector3Like {
     return BVector3.serialize(this)
+  }
+
+  /**
+   * Returns true when all components of a boolean vector are true.
+   */
+  static all(vector: BVector3): boolean {
+    return vector.x && vector.y && vector.z
+  }
+
+  /**
+   * Returns true when at least one component of a boolean vector is true.
+   */
+  static any(vector: BVector3): boolean {
+    return vector.x || vector.y || vector.z
+  }
+
+  /**
+   * Negates each component of a boolean vector.
+   */
+  static not(vector: BVector3, out = new BVector3()): BVector3 {
+    out.x = !vector.x
+    out.y = !vector.y
+    out.z = !vector.z
+
+    return out
   }
 
   /**
