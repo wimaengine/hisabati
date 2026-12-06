@@ -40,6 +40,10 @@ export class Vector2 {
     return Vector2.serialize(this)
   }
 
+  map(callback: (value: number, index: number) => number): Vector2 {
+    return Vector2.map(this, callback)
+  }
+
   splat(scalar: number): this {
     Vector2.splat(scalar, this)
 
@@ -140,6 +144,19 @@ export class Vector2 {
   static copy(v: Vector2, out = new Vector2()): Vector2 {
     out.x = v.x
     out.y = v.y
+
+    return out
+  }
+
+  /**
+   * Maps a callback over the vector components in x, y order.
+   */
+  static map(v: Vector2, callback: (value: number, index: number) => number, out = new Vector2()): Vector2 {
+    const x = v.x
+    const y = v.y
+
+    out.x = callback(x, 0)
+    out.y = callback(y, 1)
 
     return out
   }
