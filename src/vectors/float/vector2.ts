@@ -329,6 +329,24 @@ export class Vector2 {
     return out
   }
 
+  /**
+   * Refracts an incident vector through a surface with the given relative
+   * index of refraction. Returns the zero vector for total internal reflection.
+   */
+  static refract(v: Vector2, normal: Vector2, eta: number, out = new Vector2()): Vector2 {
+    const dot = this.dot(normal, v)
+    const discriminant = 1 - eta * eta * (1 - dot * dot)
+
+    if (discriminant < 0) return this.set(0, 0, out)
+
+    const multiplier = eta * dot + Math.sqrt(discriminant)
+    const scaledNormal = this.multiplyScalar(normal, multiplier)
+    this.multiplyScalar(v, eta, out)
+    this.subtract(out, scaledNormal, out)
+
+    return out
+  }
+
   static equal(v1: Vector2, v2: Vector2): boolean {
     return v1.x === v2.x && v1.y === v2.y
   }
