@@ -211,6 +211,54 @@ describe("Testing `Vector3`", () => {
         deepStrictEqual(actual, expected)
     })
 
+    test("`Vector3.map` maps components and passes their indices", () => {
+        const vector = new Vector3(2, 5, 8)
+        const expected = new Vector3(2, 6, 10)
+        const actual = Vector3.map(vector, (value, index) => value + index)
+
+        deepStrictEqual(actual, expected)
+    })
+
+    test("`Vector3.map` is available on instances", () => {
+        const vector = new Vector3(2, 5, 8)
+        const expected = new Vector3(4, 10, 16)
+
+        deepStrictEqual(vector.map(value => value * 2), expected)
+        deepStrictEqual(vector, new Vector3(2, 5, 8))
+    })
+
+    test("`Vector3.map` supports using the input as the output", () => {
+        const vector = new Vector3(2, 5, 8)
+        const actual = Vector3.map(vector, (value, index) => value + index, vector)
+
+        strictEqual(actual, vector)
+        deepStrictEqual(vector, new Vector3(2, 6, 10))
+    })
+
+    test("`Vector3.refract` preserves a normally incident vector when eta is one", () => {
+        const incident = new Vector3(0, -1, 0)
+        const normal = new Vector3(0, 1, 0)
+
+        deepStrictEqual(Vector3.refract(incident, normal, 1), incident)
+    })
+
+    test("`Vector3.refract` returns zero for total internal reflection", () => {
+        const incident = new Vector3(Math.sqrt(3) / 2, -0.5, 0)
+        const normal = new Vector3(0, 1, 0)
+
+        deepStrictEqual(Vector3.refract(incident, normal, 2), new Vector3())
+    })
+
+    test("`Vector3.refract` writes into a provided output vector", () => {
+        const incident = new Vector3(0, -1, 0)
+        const normal = new Vector3(0, 1, 0)
+        const out = new Vector3(9, 9, 9)
+        const actual = Vector3.refract(incident, normal, 1, out)
+
+        strictEqual(actual, out)
+        deepStrictEqual(out, incident)
+    })
+
     test("`Vector3.reflect` operates correctly (case 1)", () => {
         const incident = new Vector3(0, -1, 0)
         const normal = new Vector3(0, 1, 0)

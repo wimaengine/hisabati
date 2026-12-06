@@ -210,6 +210,56 @@ describe("Testing `Vector2`", () => {
         deepStrictEqual(actual, expected)
     })
 
+    test("`Vector2.map` maps components and passes their indices", () => {
+        const vector = new Vector2(2, 5)
+        const expected = new Vector2(2, 6)
+        const actual = Vector2.map(vector, (value, index) => value + index)
+
+        deepStrictEqual(actual, expected)
+    })
+
+    test("`Vector2.map` is available on instances", () => {
+        const vector = new Vector2(2, 5)
+        const expected = new Vector2(4, 10)
+
+        deepStrictEqual(vector.map(value => value * 2), expected)
+        deepStrictEqual(vector, new Vector2(2, 5))
+    })
+
+    test("`Vector2.map` supports using the input as the output", () => {
+        const vector = new Vector2(2, 5)
+        const actual = Vector2.map(vector, (value, index) => value + index, vector)
+
+        strictEqual(actual, vector)
+        deepStrictEqual(vector, new Vector2(2, 6))
+    })
+
+    test("`Vector2.refract` bends an oblique incident vector", () => {
+        const incident = new Vector2(0.8, -0.6)
+        const normal = new Vector2(0, 1)
+        const expected = new Vector2(0.6, -0.8)
+        const actual = Vector2.refract(incident, normal, 0.75)
+
+        strictEqual(Vector2.fuzzyEqual(actual, expected, 1e-12), true)
+    })
+
+    test("`Vector2.refract` returns zero for total internal reflection", () => {
+        const incident = new Vector2(Math.sqrt(3) / 2, -0.5)
+        const normal = new Vector2(0, 1)
+
+        deepStrictEqual(Vector2.refract(incident, normal, 2), new Vector2())
+    })
+
+    test("`Vector2.refract` supports using the incident vector as output", () => {
+        const incident = new Vector2(0.8, -0.6)
+        const normal = new Vector2(0, 1)
+        const expected = new Vector2(0.6, -0.8)
+        const actual = Vector2.refract(incident, normal, 0.75, incident)
+
+        strictEqual(actual, incident)
+        strictEqual(Vector2.fuzzyEqual(actual, expected, 1e-12), true)
+    })
+
     test("`Vector2.reflect` operates correctly (case 1)", () => {
         const incident = new Vector2(0, -1)
         const normal = new Vector2(0, 1)

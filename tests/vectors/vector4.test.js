@@ -203,6 +203,56 @@ describe("Testing `Vector4`", () => {
         deepStrictEqual(actual, expected)
     })
 
+    test("`Vector4.map` maps components and passes their indices", () => {
+        const vector = new Vector4(2, 5, 8, 11)
+        const expected = new Vector4(2, 6, 10, 14)
+        const actual = Vector4.map(vector, (value, index) => value + index)
+
+        deepStrictEqual(actual, expected)
+    })
+
+    test("`Vector4.map` is available on instances", () => {
+        const vector = new Vector4(2, 5, 8, 11)
+        const expected = new Vector4(4, 10, 16, 22)
+
+        deepStrictEqual(vector.map(value => value * 2), expected)
+        deepStrictEqual(vector, new Vector4(2, 5, 8, 11))
+    })
+
+    test("`Vector4.map` supports using the input as the output", () => {
+        const vector = new Vector4(2, 5, 8, 11)
+        const actual = Vector4.map(vector, (value, index) => value + index, vector)
+
+        strictEqual(actual, vector)
+        deepStrictEqual(vector, new Vector4(2, 6, 10, 14))
+    })
+
+    test("`Vector4.refract` bends an oblique incident vector", () => {
+        const incident = new Vector4(0.8, -0.6, 0, 0)
+        const normal = new Vector4(0, 1, 0, 0)
+        const expected = new Vector4(0.6, -0.8, 0, 0)
+        const actual = Vector4.refract(incident, normal, 0.75)
+
+        strictEqual(Vector4.fuzzyEqual(actual, expected, 1e-12), true)
+    })
+
+    test("`Vector4.refract` returns zero for total internal reflection", () => {
+        const incident = new Vector4(Math.sqrt(3) / 2, -0.5, 0, 0)
+        const normal = new Vector4(0, 1, 0, 0)
+
+        deepStrictEqual(Vector4.refract(incident, normal, 2), new Vector4())
+    })
+
+    test("`Vector4.refract` supports using the normal vector as output", () => {
+        const incident = new Vector4(0.8, -0.6, 0, 0)
+        const normal = new Vector4(0, 1, 0, 0)
+        const expected = new Vector4(0.6, -0.8, 0, 0)
+        const actual = Vector4.refract(incident, normal, 0.75, normal)
+
+        strictEqual(actual, normal)
+        strictEqual(Vector4.fuzzyEqual(actual, expected, 1e-12), true)
+    })
+
     test("`Vector4.reflect` operates correctly (case 1)", () => {
         const incident = new Vector4(0, -1, 0, 0)
         const normal = new Vector4(0, 1, 0, 0)
