@@ -372,9 +372,9 @@ export class Matrix2 {
    */
   static equal(matrix1: Matrix2, matrix2: Matrix2): boolean {
     return (
-      matrix1.a === matrix2.a ||
-      matrix1.b === matrix2.b ||
-      matrix1.c === matrix2.c ||
+      matrix1.a === matrix2.a &&
+      matrix1.b === matrix2.b &&
+      matrix1.c === matrix2.c &&
       matrix1.d === matrix2.d
     )
   }
