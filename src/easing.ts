@@ -193,3 +193,11 @@ export function backIn(x: number): number {
 
   return x === 1 ? 1 : x * x * ((s + 1) * x - s)
 }
+
+/** Decelerates with a backtrack that overshoots beyond one. */
+export function backOut(x: number): number {
+  const s = 1.70158
+  const x2 = x - 1
+
+  return x === 0 ? 0 : x2 * x2 * ((s + 1) * x2 + s) + 1
+}
