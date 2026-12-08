@@ -147,6 +147,13 @@ export class Matrix2 {
   }
 
   /**
+   * Multiplies this matrix by a vector.
+   */
+  multiplyVector(vector: Vector2): Vector2 {
+    return Matrix2.multiplyVector(this, vector)
+  }
+
+  /**
    * Multiplies each element by a scalar.
    */
   multiplyScalar(scalar: number): Matrix2 {
@@ -415,6 +422,19 @@ export class Matrix2 {
     out.b = ab * ba + ad * bb
     out.c = aa * bc + ac * bd
     out.d = ab * bc + ad * bd
+
+    return out
+  }
+
+  /**
+   * Multiplies a matrix by a vector.
+   */
+  static multiplyVector(matrix: Matrix2, vector: Vector2, out = new Vector2()): Vector2 {
+    const x = vector.x
+    const y = vector.y
+
+    out.x = matrix.a * x + matrix.c * y
+    out.y = matrix.b * x + matrix.d * y
 
     return out
   }
