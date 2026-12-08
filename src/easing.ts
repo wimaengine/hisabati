@@ -53,3 +53,8 @@ export function cubicInOut(x: number): number {
 
   return 0.5 * (x3 * x3 * x3 + 2)
 }
+
+/** Accelerates from the start with a quartic curve. */
+export function quarticIn(x: number): number {
+  return x * x * x * x
+}
