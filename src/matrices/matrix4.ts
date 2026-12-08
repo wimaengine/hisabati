@@ -496,6 +496,64 @@ export class Matrix4 {
   }
 
   /**
+   * Writes a matrix to a DataView as 32-bit float values.
+   * @param value Instance whose components are written in serialization order.
+   * @param dataView Destination view.
+   * @param offset Byte offset to begin writing at.
+   * @param endianness Pass true (the default) for little-endian; false for big-endian.
+   * @returns The DataView, allowing chained writes.
+   */
+  static toBuffer(value: Matrix4, dataView: DataView, offset = 0, endianness = true): DataView {
+    dataView.setFloat32(offset, value.a, endianness)
+    dataView.setFloat32(offset + 4, value.b, endianness)
+    dataView.setFloat32(offset + 8, value.c, endianness)
+    dataView.setFloat32(offset + 12, value.d, endianness)
+    dataView.setFloat32(offset + 16, value.e, endianness)
+    dataView.setFloat32(offset + 20, value.f, endianness)
+    dataView.setFloat32(offset + 24, value.g, endianness)
+    dataView.setFloat32(offset + 28, value.h, endianness)
+    dataView.setFloat32(offset + 32, value.i, endianness)
+    dataView.setFloat32(offset + 36, value.j, endianness)
+    dataView.setFloat32(offset + 40, value.k, endianness)
+    dataView.setFloat32(offset + 44, value.l, endianness)
+    dataView.setFloat32(offset + 48, value.m, endianness)
+    dataView.setFloat32(offset + 52, value.n, endianness)
+    dataView.setFloat32(offset + 56, value.o, endianness)
+    dataView.setFloat32(offset + 60, value.p, endianness)
+
+    return dataView
+  }
+
+  /**
+   * Reads a matrix from a DataView as 32-bit float values.
+   * @param dataView Source view.
+   * @param offset Byte offset to begin reading at.
+   * @param endianness Pass true (the default) for little-endian; false for big-endian.
+   * @param out Optional Matrix4 instance to populate.
+   * @returns The populated Matrix4.
+   */
+  static fromBuffer(dataView: DataView, offset = 0, endianness = true, out = new Matrix4()): Matrix4 {
+    out.a = dataView.getFloat32(offset, endianness)
+    out.b = dataView.getFloat32(offset + 4, endianness)
+    out.c = dataView.getFloat32(offset + 8, endianness)
+    out.d = dataView.getFloat32(offset + 12, endianness)
+    out.e = dataView.getFloat32(offset + 16, endianness)
+    out.f = dataView.getFloat32(offset + 20, endianness)
+    out.g = dataView.getFloat32(offset + 24, endianness)
+    out.h = dataView.getFloat32(offset + 28, endianness)
+    out.i = dataView.getFloat32(offset + 32, endianness)
+    out.j = dataView.getFloat32(offset + 36, endianness)
+    out.k = dataView.getFloat32(offset + 40, endianness)
+    out.l = dataView.getFloat32(offset + 44, endianness)
+    out.m = dataView.getFloat32(offset + 48, endianness)
+    out.n = dataView.getFloat32(offset + 52, endianness)
+    out.o = dataView.getFloat32(offset + 56, endianness)
+    out.p = dataView.getFloat32(offset + 60, endianness)
+
+    return out
+  }
+
+  /**
    * Serializes a matrix to an array.
    */
   static serialize(value: Matrix4): Matrix4Like {
