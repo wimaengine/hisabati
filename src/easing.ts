@@ -232,3 +232,8 @@ export function bounceOut(x: number): number {
 
   return 7.5625 * x2 * x2 + 0.984375
 }
+
+/** Mirrors bounceOut to bounce into the start before progressing. */
+export function bounceIn(x: number): number {
+  return 1 - bounceOut(1 - x)
+}
