@@ -136,3 +136,8 @@ export function exponentialInOut(x: number): number {
 
   return 0.5 * (-Math.pow(2, -10 * (x2 - 1)) + 2)
 }
+
+/** Accelerates from the start along a circular curve. */
+export function circularIn(x: number): number {
+  return 1 - Math.sqrt(1 - x * x)
+}
