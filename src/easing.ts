@@ -114,3 +114,8 @@ export function sinusoidalOut(x: number): number {
 export function sinusoidalInOut(x: number): number {
   return 0.5 * (1 - Math.sin(Math.PI * (0.5 - x)))
 }
+
+/** Accelerates from the start with an exponential curve. */
+export function exponentialIn(x: number): number {
+  return x === 0 ? 0 : Math.pow(1024, x - 1)
+}
