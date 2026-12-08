@@ -15,7 +15,7 @@ export function inverseLerp(from: number, to: number, value: number): number {
 /**
  * Interpolates between four points using a Catmull-Rom curve.
  */
-export function catmullRom(before: number, from: number, to: number, after: number, t: number): number {
+export function catmullRom(from: number, to: number, before: number, after: number, t: number): number {
   const v0 = (to - before) * 0.5
   const v1 = (after - from) * 0.5
   const t2 = t * t

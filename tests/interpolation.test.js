@@ -26,8 +26,8 @@ describe("Interpolation", () => {
   });
 
   test("catmullRom interpolates through the inner points", () => {
-    strictEqual(catmullRom(0, 1, 2, 3, 0), 1);
-    strictEqual(catmullRom(0, 1, 2, 3, 1), 2);
+    strictEqual(catmullRom(1, 2, 0, 3, 0), 1);
+    strictEqual(catmullRom(1, 2, 0, 3, 1), 2);
   });
 
   test("cosine interpolation reaches its endpoints", () => {
