@@ -213,3 +213,22 @@ export function backInOut(x: number): number {
 
   return 0.5 * (x3 * x3 * ((s + 1) * x3 + s) + 2)
 }
+
+/** Decelerates into the end through a piecewise parabolic bounce curve. */
+export function bounceOut(x: number): number {
+  if (x < 1 / 2.75) {
+    return 7.5625 * x * x
+  } else if (x < 2 / 2.75) {
+    const x2 = x - 1.5 / 2.75
+
+    return 7.5625 * x2 * x2 + 0.75
+  } else if (x < 2.5 / 2.75) {
+    const x2 = x - 2.25 / 2.75
+
+    return 7.5625 * x2 * x2 + 0.9375
+  }
+
+  const x2 = x - 2.65 / 2.75
+
+  return 7.5625 * x2 * x2 + 0.984375
+}
