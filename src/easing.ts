@@ -16,3 +16,8 @@ export function smootherStep(value: number): number {
 export function quadraticIn(x: number): number {
   return x * x
 }
+
+/** Decelerates into the end with a quadratic curve. */
+export function quadraticOut(x: number): number {
+  return x * (2 - x)
+}
