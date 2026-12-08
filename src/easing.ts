@@ -88,3 +88,14 @@ export function quinticOut(x: number): number {
 
   return x2 * x2 * x2 * x2 * x2 + 1
 }
+
+/** Combines quintic acceleration and deceleration around the midpoint. */
+export function quinticInOut(x: number): number {
+  const x2 = x * 2
+
+  if (x2 < 1) return 0.5 * x2 * x2 * x2 * x2 * x2
+
+  const x3 = x2 - 2
+
+  return 0.5 * (x3 * x3 * x3 * x3 * x3 + 2)
+}
