@@ -131,6 +131,36 @@ export class Rotary {
   }
 
   /**
+   * Writes a rotary to a DataView as 32-bit float values.
+   * @param value Instance whose components are written in serialization order.
+   * @param dataView Destination view.
+   * @param offset Byte offset to begin writing at.
+   * @param endianness Pass true (the default) for little-endian; false for big-endian.
+   * @returns The DataView, allowing chained writes.
+   */
+  static toBuffer(value: Rotary, dataView: DataView, offset = 0, endianness = true): DataView {
+    dataView.setFloat32(offset, value.cos, endianness)
+    dataView.setFloat32(offset + 4, value.sin, endianness)
+
+    return dataView
+  }
+
+  /**
+   * Reads a rotary from a DataView as 32-bit float values.
+   * @param dataView Source view.
+   * @param offset Byte offset to begin reading at.
+   * @param endianness Pass true (the default) for little-endian; false for big-endian.
+   * @param out Optional Rotary instance to populate.
+   * @returns The populated Rotary.
+   */
+  static fromBuffer(dataView: DataView, offset = 0, endianness = true, out = new Rotary()): Rotary {
+    out.cos = dataView.getFloat32(offset, endianness)
+    out.sin = dataView.getFloat32(offset + 4, endianness)
+
+    return out
+  }
+
+  /**
    * Serializes a rotary to an object.
    */
   static serialize(value: Rotary): RotaryLike {
