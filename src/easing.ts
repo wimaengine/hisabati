@@ -141,3 +141,10 @@ export function exponentialInOut(x: number): number {
 export function circularIn(x: number): number {
   return 1 - Math.sqrt(1 - x * x)
 }
+
+/** Decelerates into the end along a circular curve. */
+export function circularOut(x: number): number {
+  const x2 = x - 1
+
+  return Math.sqrt(1 - x2 * x2)
+}
