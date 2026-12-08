@@ -4,6 +4,7 @@ import {
   mapIndexToVector2,
   mapIndexToVector3,
   mapVectorToIndex2,
+  mapVectorToIndex3,
   remap,
   Vector2,
   Vector3,
@@ -36,6 +37,12 @@ describe("Indexer", () => {
     deepStrictEqual(mapIndexToVector3(2, 2, 2), new Vector3(0, 1, 0));
     deepStrictEqual(mapIndexToVector3(3, 2, 2), new Vector3(1, 1, 0));
     deepStrictEqual(mapIndexToVector3(4, 2, 2), new Vector3(0, 0, 1));
+  });
+
+  test("mapVectorToIndex3 maps coordinates to a linear index", () => {
+    strictEqual(mapVectorToIndex3(new Vector3(0, 0, 0), 2, 2), 0);
+    strictEqual(mapVectorToIndex3(new Vector3(1, 1, 0), 2, 2), 3);
+    strictEqual(mapVectorToIndex3(new Vector3(0, 0, 1), 2, 2), 4);
   });
 
 });
