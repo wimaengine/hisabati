@@ -1,4 +1,4 @@
-import { invert } from '../functions'
+import { fuzzyEqual, invert } from '../functions'
 import { Vector3 } from '../vectors'
 
 /**
@@ -223,6 +223,13 @@ export class Matrix3 {
    */
   equals(matrix: Matrix3): boolean {
     return Matrix3.equal(this, matrix)
+  }
+
+  /**
+   * Checks approximate component-wise equality.
+   */
+  fuzzyEquals(matrix: Matrix3, tolerance: number): boolean {
+    return Matrix3.fuzzyEqual(this, matrix, tolerance)
   }
 
   /**
@@ -655,6 +662,23 @@ export class Matrix3 {
       matrix1.g === matrix2.g &&
       matrix1.h === matrix2.h &&
       matrix1.i === matrix2.i
+    )
+  }
+
+  /**
+   * Checks approximate component-wise equality for two matrices.
+   */
+  static fuzzyEqual(matrix1: Matrix3, matrix2: Matrix3, tolerance: number): boolean {
+    return (
+      fuzzyEqual(matrix1.a, matrix2.a, tolerance) &&
+      fuzzyEqual(matrix1.b, matrix2.b, tolerance) &&
+      fuzzyEqual(matrix1.c, matrix2.c, tolerance) &&
+      fuzzyEqual(matrix1.d, matrix2.d, tolerance) &&
+      fuzzyEqual(matrix1.e, matrix2.e, tolerance) &&
+      fuzzyEqual(matrix1.f, matrix2.f, tolerance) &&
+      fuzzyEqual(matrix1.g, matrix2.g, tolerance) &&
+      fuzzyEqual(matrix1.h, matrix2.h, tolerance) &&
+      fuzzyEqual(matrix1.i, matrix2.i, tolerance)
     )
   }
 
