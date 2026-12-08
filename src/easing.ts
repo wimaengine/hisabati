@@ -109,3 +109,8 @@ export function sinusoidalIn(x: number): number {
 export function sinusoidalOut(x: number): number {
   return Math.sin((x * Math.PI) / 2)
 }
+
+/** Combines sinusoidal acceleration and deceleration around the midpoint. */
+export function sinusoidalInOut(x: number): number {
+  return 0.5 * (1 - Math.sin(Math.PI * (0.5 - x)))
+}
