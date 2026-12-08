@@ -243,6 +243,20 @@ describe("Testing `Matrix4`", () => {
         deepStrictEqual(result, expected)
     })
 
+    test("`Matrix4.multiplyVector` multiplies correctly", () => {
+        const matrix = new Matrix4(
+            1, 2, 3, 4,
+            5, 6, 7, 8,
+            9, 10, 11, 12,
+            13, 14, 15, 16
+        )
+        const vector = new Vector4(1, 2, 3, 4)
+        const expected = new Vector4(30, 70, 110, 150)
+
+        deepStrictEqual(Matrix4.multiplyVector(matrix, vector), expected)
+        deepStrictEqual(matrix.multiplyVector(vector), expected)
+    })
+
     test("`Matrix4.multiplyScalar` multiplies correctly", () => {
         const operand1 = new Matrix4(
             1, 2, 3, 4,
