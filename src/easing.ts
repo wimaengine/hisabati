@@ -148,3 +148,14 @@ export function circularOut(x: number): number {
 
   return Math.sqrt(1 - x2 * x2)
 }
+
+/** Combines circular acceleration and deceleration around the midpoint. */
+export function circularInOut(x: number): number {
+  const x2 = x * 2
+
+  if (x2 < 1) return -0.5 * (Math.sqrt(1 - x2 * x2) - 1)
+
+  const x3 = x2 - 2
+
+  return 0.5 * (Math.sqrt(1 - x3 * x3) + 1)
+}
