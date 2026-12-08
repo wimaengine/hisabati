@@ -53,3 +53,18 @@ export function cubicBezier(from: number, to: number, control1: number, control2
 
   return inverseT2 * inverseT * from + 3 * inverseT2 * t * control1 + 3 * inverseT * t2 * control2 + t2 * t * to
 }
+
+
+/**
+ * Interpolates between endpoints using their tangents over the normalized interval.
+ */
+export function hermite(from: number, to: number, tangentFrom: number, tangentTo: number, t: number): number {
+  const t2 = t * t
+  const t3 = t2 * t
+  const h00 = 2 * t3 - 3 * t2 + 1
+  const h10 = t3 - 2 * t2 + t
+  const h01 = -2 * t3 + 3 * t2
+  const h11 = t3 - t2
+
+  return h00 * from + h10 * tangentFrom + h01 * to + h11 * tangentTo
+}
