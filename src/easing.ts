@@ -173,3 +173,16 @@ export function elasticOut(x: number): number {
 
   return Math.pow(2, -10 * x) * Math.sin((x - 0.1) * 5 * Math.PI) + 1
 }
+
+/** Combines elastic acceleration and deceleration, possibly overshooting. */
+export function elasticInOut(x: number): number {
+  if (x === 0 || x === 1) return x
+
+  const x2 = x * 2
+
+  if (x2 < 1) {
+    return -0.5 * Math.pow(2, 10 * (x2 - 1)) * Math.sin((x2 - 1.1) * 5 * Math.PI)
+  }
+
+  return 0.5 * Math.pow(2, -10 * (x2 - 1)) * Math.sin((x2 - 1.1) * 5 * Math.PI) + 1
+}
