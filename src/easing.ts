@@ -237,3 +237,10 @@ export function bounceOut(x: number): number {
 export function bounceIn(x: number): number {
   return 1 - bounceOut(1 - x)
 }
+
+/** Combines bounce-in and bounce-out behavior around the midpoint. */
+export function bounceInOut(x: number): number {
+  if (x < 0.5) return bounceIn(x * 2) * 0.5
+
+  return bounceOut(x * 2 - 1) * 0.5 + 0.5
+}
