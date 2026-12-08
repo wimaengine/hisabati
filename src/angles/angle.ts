@@ -42,6 +42,34 @@ export class Angle {
   }
 
   /**
+   * Writes an angle to a DataView as 32-bit float values.
+   * @param value Instance whose components are written in serialization order.
+   * @param dataView Destination view.
+   * @param offset Byte offset to begin writing at.
+   * @param endianness Pass true (the default) for little-endian; false for big-endian.
+   * @returns The DataView, allowing chained writes.
+   */
+  static toBuffer(value: Angle, dataView: DataView, offset = 0, endianness = true): DataView {
+    dataView.setFloat32(offset, value.value, endianness)
+
+    return dataView
+  }
+
+  /**
+   * Reads an angle from a DataView as 32-bit float values.
+   * @param dataView Source view.
+   * @param offset Byte offset to begin reading at.
+   * @param endianness Pass true (the default) for little-endian; false for big-endian.
+   * @param out Optional Angle instance to populate.
+   * @returns The populated Angle.
+   */
+  static fromBuffer(dataView: DataView, offset = 0, endianness = true, out = new Angle()): Angle {
+    out.value = dataView.getFloat32(offset, endianness)
+
+    return out
+  }
+
+  /**
    * Serializes an angle to a number.
    */
   static serialize(value: Angle): AngleLike {
