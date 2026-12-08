@@ -201,3 +201,15 @@ export function backOut(x: number): number {
 
   return x === 0 ? 0 : x2 * x2 * ((s + 1) * x2 + s) + 1
 }
+
+/** Combines backtrack acceleration and deceleration. */
+export function backInOut(x: number): number {
+  const s = 1.70158 * 1.525
+  const x2 = x * 2
+
+  if (x2 < 1) return 0.5 * (x2 * x2 * ((s + 1) * x2 - s))
+
+  const x3 = x2 - 2
+
+  return 0.5 * (x3 * x3 * ((s + 1) * x3 + s) + 2)
+}
