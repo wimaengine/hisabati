@@ -186,3 +186,10 @@ export function elasticInOut(x: number): number {
 
   return 0.5 * Math.pow(2, -10 * (x2 - 1)) * Math.sin((x2 - 1.1) * 5 * Math.PI) + 1
 }
+
+/** Accelerates with a backtrack that overshoots below zero. */
+export function backIn(x: number): number {
+  const s = 1.70158
+
+  return x === 1 ? 1 : x * x * ((s + 1) * x - s)
+}
