@@ -119,3 +119,8 @@ export function sinusoidalInOut(x: number): number {
 export function exponentialIn(x: number): number {
   return x === 0 ? 0 : Math.pow(1024, x - 1)
 }
+
+/** Decelerates into the end with an exponential curve. */
+export function exponentialOut(x: number): number {
+  return x === 1 ? 1 : 1 - Math.pow(2, -10 * x)
+}
