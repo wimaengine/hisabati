@@ -104,3 +104,8 @@ export function quinticInOut(x: number): number {
 export function sinusoidalIn(x: number): number {
   return 1 - Math.sin(((1 - x) * Math.PI) / 2)
 }
+
+/** Decelerates into the end with a half-sine curve. */
+export function sinusoidalOut(x: number): number {
+  return Math.sin((x * Math.PI) / 2)
+}
