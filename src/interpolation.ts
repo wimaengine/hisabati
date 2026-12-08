@@ -41,3 +41,15 @@ export function quadraticBezier(from: number, to: number, control: number, t: nu
 
   return inverseT * inverseT * from + 2 * inverseT * t * control + t * t * to
 }
+
+
+/**
+ * Interpolates between two values with two cubic Bézier control points.
+ */
+export function cubicBezier(from: number, to: number, control1: number, control2: number, t: number): number {
+  const inverseT = 1 - t
+  const inverseT2 = inverseT * inverseT
+  const t2 = t * t
+
+  return inverseT2 * inverseT * from + 3 * inverseT2 * t * control1 + 3 * inverseT * t2 * control2 + t2 * t * to
+}
