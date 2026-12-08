@@ -81,3 +81,10 @@ export function quarticInOut(x: number): number {
 export function quinticIn(x: number): number {
   return x * x * x * x * x
 }
+
+/** Decelerates into the end with a quintic curve. */
+export function quinticOut(x: number): number {
+  const x2 = x - 1
+
+  return x2 * x2 * x2 * x2 * x2 + 1
+}
