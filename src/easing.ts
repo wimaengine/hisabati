@@ -11,3 +11,8 @@ export function smoothStep(value: number): number {
 export function smootherStep(value: number): number {
   return value * value * value * (value * (value * 6 - 15) + 10)
 }
+
+/** Accelerates from the start with a quadratic curve. */
+export function quadraticIn(x: number): number {
+  return x * x
+}
