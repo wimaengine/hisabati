@@ -10,14 +10,14 @@ export function remap(v: number, x1: number, y1: number, x2: number, y2: number)
 /**
  * Converts 2D coordinates to a linear index for a given width.
  */
-export function mapVectorToIndex2(map: Vector2, width: number): number {
+export function mapVector2ToIndex(map: Vector2, width: number): number {
   return map.x + map.y * width
 }
 
 /**
  * Converts 3D coordinates to a linear index for a given width and height.
  */
-export function mapVectorToIndex3(map: Vector3, width: number, height: number): number {
+export function mapVector3ToIndex(map: Vector3, width: number, height: number): number {
   return map.x + map.y * width + map.z * width * height
 }
 
