@@ -32,3 +32,12 @@ export function cosine(from: number, to: number, t: number): number {
 
   return (1 - c) * from + c * to
 }
+
+/**
+ * Interpolates between two values with one quadratic Bézier control point.
+ */
+export function quadraticBezier(from: number, to: number, control: number, t: number): number {
+  const inverseT = 1 - t
+
+  return inverseT * inverseT * from + 2 * inverseT * t * control + t * t * to
+}
