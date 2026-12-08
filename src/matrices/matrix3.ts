@@ -368,6 +368,50 @@ export class Matrix3 {
   }
 
   /**
+   * Writes a matrix to a DataView as 32-bit float values.
+   * @param value Instance whose components are written in serialization order.
+   * @param dataView Destination view.
+   * @param offset Byte offset to begin writing at.
+   * @param endianness Pass true (the default) for little-endian; false for big-endian.
+   * @returns The DataView, allowing chained writes.
+   */
+  static toBuffer(value: Matrix3, dataView: DataView, offset = 0, endianness = true): DataView {
+    dataView.setFloat32(offset, value.a, endianness)
+    dataView.setFloat32(offset + 4, value.b, endianness)
+    dataView.setFloat32(offset + 8, value.c, endianness)
+    dataView.setFloat32(offset + 12, value.d, endianness)
+    dataView.setFloat32(offset + 16, value.e, endianness)
+    dataView.setFloat32(offset + 20, value.f, endianness)
+    dataView.setFloat32(offset + 24, value.g, endianness)
+    dataView.setFloat32(offset + 28, value.h, endianness)
+    dataView.setFloat32(offset + 32, value.i, endianness)
+
+    return dataView
+  }
+
+  /**
+   * Reads a matrix from a DataView as 32-bit float values.
+   * @param dataView Source view.
+   * @param offset Byte offset to begin reading at.
+   * @param endianness Pass true (the default) for little-endian; false for big-endian.
+   * @param out Optional Matrix3 instance to populate.
+   * @returns The populated Matrix3.
+   */
+  static fromBuffer(dataView: DataView, offset = 0, endianness = true, out = new Matrix3()): Matrix3 {
+    out.a = dataView.getFloat32(offset, endianness)
+    out.b = dataView.getFloat32(offset + 4, endianness)
+    out.c = dataView.getFloat32(offset + 8, endianness)
+    out.d = dataView.getFloat32(offset + 12, endianness)
+    out.e = dataView.getFloat32(offset + 16, endianness)
+    out.f = dataView.getFloat32(offset + 20, endianness)
+    out.g = dataView.getFloat32(offset + 24, endianness)
+    out.h = dataView.getFloat32(offset + 28, endianness)
+    out.i = dataView.getFloat32(offset + 32, endianness)
+
+    return out
+  }
+
+  /**
    * Serializes a matrix to an array.
    */
   static serialize(value: Matrix3): Matrix3Like {
