@@ -58,3 +58,10 @@ export function cubicInOut(x: number): number {
 export function quarticIn(x: number): number {
   return x * x * x * x
 }
+
+/** Decelerates into the end with a quartic curve. */
+export function quarticOut(x: number): number {
+  const x2 = x - 1
+
+  return 1 - x2 * x2 * x2 * x2
+}
