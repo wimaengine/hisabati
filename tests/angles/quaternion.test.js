@@ -1,5 +1,5 @@
 import { test, describe } from "node:test";
-import { Quaternion, Vector3, PI } from "../../dist/index.module.js";
+import { Matrix3, Quaternion, Vector3, PI } from "../../dist/index.module.js";
 import { deepStrictEqual, strictEqual } from "node:assert";
 
 describe("Testing `Quaternion`", () => {
@@ -169,6 +169,40 @@ describe("Testing `Quaternion`", () => {
 
         strictEqual(Vector3.fuzzyEqual(negatedAxis, axis, 1e-10), true)
         strictEqual(Math.abs(negatedAngle - angle) < 1e-10, true)
+    })
+
+    test("`Quaternion.toRotationMatrix` converts identity", () => {
+        deepStrictEqual(Quaternion.toRotationMatrix(Quaternion.identity()), new Matrix3())
+    })
+
+    test("`Quaternion.toRotationMatrix` converts a half turn around Z", () => {
+        const quaternion = new Quaternion(0, 0, 1, 0)
+        const expected = new Matrix3(
+            -1, 0, 0,
+            0, -1, 0,
+            0, 0, 1
+        )
+
+        strictEqual(Matrix3.fuzzyEqual(Quaternion.toRotationMatrix(quaternion), expected, 1e-10), true)
+    })
+
+    test("`Quaternion.toRotationMatrix` writes to an output matrix", () => {
+        const quaternion = new Quaternion(1, 0, 0, 0)
+        const out = new Matrix3()
+
+        strictEqual(Quaternion.toRotationMatrix(quaternion, out), out)
+        strictEqual(Matrix3.fuzzyEqual(out, new Matrix3(
+            1, 0, 0,
+            0, -1, 0,
+            0, 0, -1
+        ), 1e-10), true)
+    })
+
+    test("`Quaternion.toRotationMatrix` round trips through `fromRotationMatrix`", () => {
+        const quaternion = Quaternion.fromAxisAngle(new Vector3(2, -3, 6).normalize(), 1.2)
+        const reconstructed = Quaternion.fromRotationMatrix(Quaternion.toRotationMatrix(quaternion))
+
+        strictEqual(Math.abs(Quaternion.dot(quaternion, reconstructed) - 1) < 1e-10, true)
     })
 
     test("`Quaternion.equal` checks equality correctly", () => {

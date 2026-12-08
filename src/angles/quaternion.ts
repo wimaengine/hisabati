@@ -445,6 +445,29 @@ export class Quaternion {
   }
 
   /**
+   * Converts a unit quaternion to a rotation matrix.
+   */
+  static toRotationMatrix(quaternion: Quaternion, out = new Matrix3()): Matrix3 {
+    const { x, y, z, w } = quaternion
+    const xx = x * x
+    const yy = y * y
+    const zz = z * z
+    const xy = x * y
+    const xz = x * z
+    const yz = y * z
+    const xw = x * w
+    const yw = y * w
+    const zw = z * w
+
+    return Matrix3.set(
+      1 - 2 * (yy + zz), 2 * (xy - zw), 2 * (xz + yw),
+      2 * (xy + zw), 1 - 2 * (xx + zz), 2 * (yz - xw),
+      2 * (xz - yw), 2 * (yz + xw), 1 - 2 * (xx + yy),
+      out
+    )
+  }
+
+  /**
    * Builds a quaternion from an axis and angle.
    */
   static fromAxisAngle(axis: Vector3, angle: number, out = new Quaternion()): Quaternion {
