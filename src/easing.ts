@@ -159,3 +159,10 @@ export function circularInOut(x: number): number {
 
   return 0.5 * (Math.sqrt(1 - x3 * x3) + 1)
 }
+
+/** Accelerates with an elastic curve that can overshoot below zero. */
+export function elasticIn(x: number): number {
+  if (x === 0 || x === 1) return x
+
+  return -Math.pow(2, 10 * (x - 1)) * Math.sin((x - 1.1) * 5 * Math.PI)
+}
