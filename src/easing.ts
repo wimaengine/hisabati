@@ -35,3 +35,10 @@ export function quadraticInOut(x: number): number {
 export function cubicIn(x: number): number {
   return x * x * x
 }
+
+/** Decelerates into the end with a cubic curve. */
+export function cubicOut(x: number): number {
+  const x2 = x - 1
+
+  return x2 * x2 * x2 + 1
+}
