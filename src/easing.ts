@@ -65,3 +65,14 @@ export function quarticOut(x: number): number {
 
   return 1 - x2 * x2 * x2 * x2
 }
+
+/** Combines quartic acceleration and deceleration around the midpoint. */
+export function quarticInOut(x: number): number {
+  const x2 = x * 2
+
+  if (x2 < 1) return 0.5 * x2 * x2 * x2 * x2
+
+  const x3 = x2 - 2
+
+  return -0.5 * (x3 * x3 * x3 * x3 - 2)
+}
