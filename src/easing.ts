@@ -30,3 +30,8 @@ export function quadraticInOut(x: number): number {
 
   return -0.5 * ((x2 - 1) * (x2 - 3) - 1)
 }
+
+/** Accelerates from the start with a cubic curve. */
+export function cubicIn(x: number): number {
+  return x * x * x
+}
