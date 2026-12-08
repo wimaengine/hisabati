@@ -3,6 +3,7 @@ import { deepStrictEqual, strictEqual } from "node:assert";
 import {
   mapIndexToVector2,
   mapIndexToVector3,
+  mapVectorToIndex2,
   remap,
   Vector2,
   Vector3,
@@ -20,6 +21,13 @@ describe("Indexer", () => {
     deepStrictEqual(mapIndexToVector2(3, 4), new Vector2(3, 0));
     deepStrictEqual(mapIndexToVector2(4, 4), new Vector2(0, 1));
     deepStrictEqual(mapIndexToVector2(9, 4), new Vector2(1, 2));
+  });
+
+  test("mapVectorToIndex2 maps coordinates to a linear index", () => {
+    strictEqual(mapVectorToIndex2(new Vector2(0, 0), 4), 0);
+    strictEqual(mapVectorToIndex2(new Vector2(3, 0), 4), 3);
+    strictEqual(mapVectorToIndex2(new Vector2(0, 1), 4), 4);
+    strictEqual(mapVectorToIndex2(new Vector2(1, 2), 4), 9);
   });
 
   test("mapIndexToVector3 maps linear index", () => {

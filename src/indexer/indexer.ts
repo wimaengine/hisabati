@@ -8,6 +8,13 @@ export function remap(v: number, x1: number, y1: number, x2: number, y2: number)
 }
 
 /**
+ * Converts 2D coordinates to a linear index for a given width.
+ */
+export function mapVectorToIndex2(map: Vector2, width: number): number {
+  return map.x + map.y * width
+}
+
+/**
  * Converts a linear index to 2D coordinates for a given width.
  */
 export function mapIndexToVector2(index: number, width: number): Vector2 {
