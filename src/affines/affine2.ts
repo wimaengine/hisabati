@@ -287,6 +287,44 @@ export class Affine2 {
   }
 
   /**
+   * Writes an affine to a DataView as 32-bit float values.
+   * @param value Instance whose components are written in serialization order.
+   * @param dataView Destination view.
+   * @param offset Byte offset to begin writing at.
+   * @param endianness Pass true (the default) for little-endian; false for big-endian.
+   * @returns The DataView, allowing chained writes.
+   */
+  static toBuffer(value: Affine2, dataView: DataView, offset = 0, endianness = true): DataView {
+    dataView.setFloat32(offset, value.a, endianness)
+    dataView.setFloat32(offset + 4, value.b, endianness)
+    dataView.setFloat32(offset + 8, value.c, endianness)
+    dataView.setFloat32(offset + 12, value.d, endianness)
+    dataView.setFloat32(offset + 16, value.x, endianness)
+    dataView.setFloat32(offset + 20, value.y, endianness)
+
+    return dataView
+  }
+
+  /**
+   * Reads an affine from a DataView as 32-bit float values.
+   * @param dataView Source view.
+   * @param offset Byte offset to begin reading at.
+   * @param endianness Pass true (the default) for little-endian; false for big-endian.
+   * @param out Optional Affine2 instance to populate.
+   * @returns The populated Affine2.
+   */
+  static fromBuffer(dataView: DataView, offset = 0, endianness = true, out = new Affine2()): Affine2 {
+    out.a = dataView.getFloat32(offset, endianness)
+    out.b = dataView.getFloat32(offset + 4, endianness)
+    out.c = dataView.getFloat32(offset + 8, endianness)
+    out.d = dataView.getFloat32(offset + 12, endianness)
+    out.x = dataView.getFloat32(offset + 16, endianness)
+    out.y = dataView.getFloat32(offset + 20, endianness)
+
+    return out
+  }
+
+  /**
    * Serializes an affine to an array.
    */
   static serialize(value: Affine2): Affine2Like {
