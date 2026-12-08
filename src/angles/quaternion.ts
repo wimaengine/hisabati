@@ -460,6 +460,35 @@ export class Quaternion {
   }
 
   /**
+   * Converts a unit quaternion to an axis and an angle in radians.
+   * The axis defaults to positive X for a zero rotation.
+   */
+  static toAxisAngle(quaternion: Quaternion): [Vector3, number] {
+    let x = quaternion.x
+    let y = quaternion.y
+    let z = quaternion.z
+    let w = quaternion.w
+
+    // q and -q represent the same rotation; choose the angle in [0, PI].
+    if (w < 0) {
+      x = -x
+      y = -y
+      z = -z
+      w = -w
+    }
+
+    const clampedW = clamp(w, -1, 1)
+    const angle = 2 * Math.acos(clampedW)
+    const sinHalfAngle = Math.sqrt(Math.max(0, 1 - clampedW * clampedW))
+
+    if (sinHalfAngle <= Number.EPSILON) {
+      return [new Vector3(1, 0, 0), 0]
+    }
+
+    return [new Vector3(x / sinHalfAngle, y / sinHalfAngle, z / sinHalfAngle), angle]
+  }
+
+  /**
    * Rotates a vector by a quaternion in place.
    */
   static transformVector3(orientation: Quaternion, vector: Vector3): Vector3 {

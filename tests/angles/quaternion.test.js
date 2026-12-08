@@ -1,5 +1,5 @@
 import { test, describe } from "node:test";
-import { Quaternion,PI } from "../../dist/index.module.js";
+import { Quaternion, Vector3, PI } from "../../dist/index.module.js";
 import { deepStrictEqual, strictEqual } from "node:assert";
 
 describe("Testing `Quaternion`", () => {
@@ -134,6 +134,41 @@ describe("Testing `Quaternion`", () => {
         const actual = Quaternion.rotateZ(PI)
 
         strictEqual(Quaternion.fuzzyEqual(actual, expected), true)
+    })
+
+    test("`Quaternion.toAxisAngle` converts a normalized quaternion", () => {
+        const axis = new Vector3(2, -3, 6).normalize()
+        const angle = 1.2
+        const quaternion = Quaternion.fromAxisAngle(axis, angle)
+        const [actualAxis, actualAngle] = Quaternion.toAxisAngle(quaternion)
+
+        strictEqual(Vector3.fuzzyEqual(actualAxis, axis, 1e-10), true)
+        strictEqual(Math.abs(actualAngle - angle) < 1e-10, true)
+    })
+
+    test("`Quaternion.toAxisAngle` returns the default axis for identity", () => {
+        const [axis, angle] = Quaternion.toAxisAngle(Quaternion.identity())
+
+        deepStrictEqual(axis, new Vector3(1, 0, 0))
+        strictEqual(angle, 0)
+    })
+
+    test("`Quaternion.toAxisAngle` returns the equivalent shortest representation", () => {
+        const quaternion = Quaternion.fromAxisAngle(new Vector3(0, 0, 1), PI * 1.5)
+        const [axis, angle] = Quaternion.toAxisAngle(quaternion)
+
+        strictEqual(Vector3.fuzzyEqual(axis, new Vector3(0, 0, -1), 1e-10), true)
+        strictEqual(Math.abs(angle - PI * 0.5) < 1e-10, true)
+    })
+
+    test("`Quaternion.toAxisAngle` handles equivalent negated quaternions", () => {
+        const quaternion = Quaternion.fromAxisAngle(new Vector3(1, 2, 3).normalize(), 0.8)
+        const negated = new Quaternion(-quaternion.x, -quaternion.y, -quaternion.z, -quaternion.w)
+        const [axis, angle] = Quaternion.toAxisAngle(quaternion)
+        const [negatedAxis, negatedAngle] = Quaternion.toAxisAngle(negated)
+
+        strictEqual(Vector3.fuzzyEqual(negatedAxis, axis, 1e-10), true)
+        strictEqual(Math.abs(negatedAngle - angle) < 1e-10, true)
     })
 
     test("`Quaternion.equal` checks equality correctly", () => {
