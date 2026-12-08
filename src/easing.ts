@@ -99,3 +99,8 @@ export function quinticInOut(x: number): number {
 
   return 0.5 * (x3 * x3 * x3 * x3 * x3 + 2)
 }
+
+/** Accelerates from the start with a half-sine curve. */
+export function sinusoidalIn(x: number): number {
+  return 1 - Math.sin(((1 - x) * Math.PI) / 2)
+}
