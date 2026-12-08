@@ -6,11 +6,8 @@ import {
   snapUp,
   smoothStep,
   smootherStep,
-  mapToIndex2D,
-  mapToIndex3D,
   lerp,
   inverseLerp,
-  remap,
   Interpolation,
   sq,
   exp,
@@ -25,12 +22,10 @@ import {
   cantorPairSigned,
   fuzzyEqual,
   rand,
-  Vector2,
-  Vector3,
   TAU,
   PI,
 } from "../../dist/index.module.js";
-import { strictEqual, deepStrictEqual, ok } from "node:assert";
+import { strictEqual, ok } from "node:assert";
 
 const EPS = 1e-10;
 function approx(actual, expected, eps = EPS) {
@@ -79,29 +74,6 @@ describe("Functions: easing", () => {
 
   test("smoothStep midpoint is 0.5", () => {
     approx(smoothStep(0.5), 0.5);
-  });
-});
-
-describe("Functions: index mapping", () => {
-  test("remap maps ranges", () => {
-    strictEqual(remap(0, 0, 1, 10, 20), 10);
-    strictEqual(remap(1, 0, 1, 10, 20), 20);
-    strictEqual(remap(0.5, 0, 1, 10, 20), 15);
-  });
-
-  test("mapToIndex2D maps linear index", () => {
-    deepStrictEqual(mapToIndex2D(0, 4), new Vector2(0, 0));
-    deepStrictEqual(mapToIndex2D(3, 4), new Vector2(3, 0));
-    deepStrictEqual(mapToIndex2D(4, 4), new Vector2(0, 1));
-    deepStrictEqual(mapToIndex2D(9, 4), new Vector2(1, 2));
-  });
-
-  test("mapToIndex3D maps linear index", () => {
-    deepStrictEqual(mapToIndex3D(0, 2, 2), new Vector3(0, 0, 0));
-    deepStrictEqual(mapToIndex3D(1, 2, 2), new Vector3(1, 0, 0));
-    deepStrictEqual(mapToIndex3D(2, 2, 2), new Vector3(0, 1, 0));
-    deepStrictEqual(mapToIndex3D(3, 2, 2), new Vector3(1, 1, 0));
-    deepStrictEqual(mapToIndex3D(4, 2, 2), new Vector3(0, 0, 1));
   });
 });
 

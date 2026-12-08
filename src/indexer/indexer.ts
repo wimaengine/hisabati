@@ -8,18 +8,16 @@ export function remap(v: number, x1: number, y1: number, x2: number, y2: number)
 }
 
 /**
- * Maps a linear index to 2D coordinates for a given width.
+ * Converts a linear index to 2D coordinates for a given width.
  */
-export function mapToIndex2D(value: number, width: number): Vector2 {
-  return new Vector2(value % width, Math.floor(value / width))
+export function mapIndexToVector2(index: number, width: number): Vector2 {
+  return new Vector2(index % width, Math.floor(index / width))
 }
 
-
-
 /**
- * Maps a linear index to 3D coordinates for a given width and height.
+ * Converts a linear index to 3D coordinates for a given width and height.
  */
-export function mapToIndex3D(index: number, width: number, height: number): Vector3 {
+export function mapIndexToVector3(index: number, width: number, height: number): Vector3 {
   const depthMax = width * height
   const rem = index % depthMax
   const z = Math.floor(index / depthMax)
