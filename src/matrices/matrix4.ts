@@ -1,4 +1,4 @@
-import { invert } from '../functions'
+import { fuzzyEqual, invert } from '../functions'
 import { Vector4 } from '../vectors'
 
 /**
@@ -310,6 +310,13 @@ export class Matrix4 {
    */
   equals(matrix: Matrix4): boolean {
     return Matrix4.equal(this, matrix)
+  }
+
+  /**
+   * Checks approximate component-wise equality.
+   */
+  fuzzyEquals(matrix: Matrix4, tolerance: number): boolean {
+    return Matrix4.fuzzyEqual(this, matrix, tolerance)
   }
 
   /**
@@ -1013,6 +1020,30 @@ export class Matrix4 {
       matrix1.n === matrix2.n &&
       matrix1.o === matrix2.o &&
       matrix1.p === matrix2.p
+    )
+  }
+
+  /**
+   * Checks approximate component-wise equality for two matrices.
+   */
+  static fuzzyEqual(matrix1: Matrix4, matrix2: Matrix4, tolerance: number): boolean {
+    return (
+      fuzzyEqual(matrix1.a, matrix2.a, tolerance) &&
+      fuzzyEqual(matrix1.b, matrix2.b, tolerance) &&
+      fuzzyEqual(matrix1.c, matrix2.c, tolerance) &&
+      fuzzyEqual(matrix1.d, matrix2.d, tolerance) &&
+      fuzzyEqual(matrix1.e, matrix2.e, tolerance) &&
+      fuzzyEqual(matrix1.f, matrix2.f, tolerance) &&
+      fuzzyEqual(matrix1.g, matrix2.g, tolerance) &&
+      fuzzyEqual(matrix1.h, matrix2.h, tolerance) &&
+      fuzzyEqual(matrix1.i, matrix2.i, tolerance) &&
+      fuzzyEqual(matrix1.j, matrix2.j, tolerance) &&
+      fuzzyEqual(matrix1.k, matrix2.k, tolerance) &&
+      fuzzyEqual(matrix1.l, matrix2.l, tolerance) &&
+      fuzzyEqual(matrix1.m, matrix2.m, tolerance) &&
+      fuzzyEqual(matrix1.n, matrix2.n, tolerance) &&
+      fuzzyEqual(matrix1.o, matrix2.o, tolerance) &&
+      fuzzyEqual(matrix1.p, matrix2.p, tolerance)
     )
   }
 
