@@ -1,6 +1,13 @@
 import { Vector2, Vector3 } from '../vectors'
 
 /**
+ * Remaps a value from one range to another.
+ */
+export function remap(v: number, x1: number, y1: number, x2: number, y2: number): number {
+  return x2 + v * (y2 - x2) / (y1 - x1)
+}
+
+/**
  * Maps a linear index to 2D coordinates for a given width.
  */
 export function mapToIndex2D(value: number, width: number): Vector2 {

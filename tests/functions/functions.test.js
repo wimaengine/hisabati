@@ -83,6 +83,12 @@ describe("Functions: easing", () => {
 });
 
 describe("Functions: index mapping", () => {
+  test("remap maps ranges", () => {
+    strictEqual(remap(0, 0, 1, 10, 20), 10);
+    strictEqual(remap(1, 0, 1, 10, 20), 20);
+    strictEqual(remap(0.5, 0, 1, 10, 20), 15);
+  });
+
   test("mapToIndex2D maps linear index", () => {
     deepStrictEqual(mapToIndex2D(0, 4), new Vector2(0, 0));
     deepStrictEqual(mapToIndex2D(3, 4), new Vector2(3, 0));
@@ -110,12 +116,6 @@ describe("Functions: interpolation", () => {
     strictEqual(inverseLerp(10, 20, 10), 0);
     strictEqual(inverseLerp(10, 20, 20), 1);
     strictEqual(inverseLerp(10, 20, 15), 0.5);
-  });
-
-  test("remap maps ranges", () => {
-    strictEqual(remap(0, 0, 1, 10, 20), 10);
-    strictEqual(remap(1, 0, 1, 10, 20), 20);
-    strictEqual(remap(0.5, 0, 1, 10, 20), 15);
   });
 
   test("Interpolation.Linear matches lerp", () => {

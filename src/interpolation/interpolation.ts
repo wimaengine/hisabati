@@ -17,15 +17,6 @@ export function inverseLerp(from: number, to: number, value: number): number {
 
 
 /**
- * Remaps a value from one range to another.
- */
-export function remap(v: number, x1: number, y1: number, x2: number, y2: number): number {
-  return x2 + v * (y2 - x2) / (y1 - x1)
-}
-
-
-
-/**
  * Collection of interpolation functions.
  */
 export const Interpolation = {
