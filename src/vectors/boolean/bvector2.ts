@@ -62,6 +62,34 @@ export class BVector2 {
   }
 
   /**
+   * Writes a boolean vector to a DataView as one byte per component.
+   * @param value Vector whose components are written in serialization order.
+   * @param dataView Destination view.
+   * @param offset Byte offset to begin writing at.
+   * @returns The DataView, allowing chained writes.
+   */
+  static toBuffer(value: BVector2, dataView: DataView, offset = 0): DataView {
+    dataView.setUint8(offset, value.x ? 1 : 0)
+    dataView.setUint8(offset + 1, value.y ? 1 : 0)
+
+    return dataView
+  }
+
+  /**
+   * Reads a boolean vector from a DataView as one byte per component.
+   * @param dataView Source view.
+   * @param offset Byte offset to begin reading at.
+   * @param out Optional BVector2 instance to populate.
+   * @returns The populated BVector2.
+   */
+  static fromBuffer(dataView: DataView, offset = 0, out = new BVector2()): BVector2 {
+    out.x = dataView.getUint8(offset) !== 0
+    out.y = dataView.getUint8(offset + 1) !== 0
+
+    return out
+  }
+
+  /**
    * Serializes a boolean vector to an object.
    */
   static serialize(value: BVector2): BVector2Like {
