@@ -184,6 +184,13 @@ export class Matrix3 {
   }
 
   /**
+   * Multiplies this matrix by a vector.
+   */
+  multiplyVector(vector: Vector3): Vector3 {
+    return Matrix3.multiplyVector(this, vector)
+  }
+
+  /**
    * Multiplies each element by a scalar.
    */
   multiplyScalar(scalar: number): Matrix3 {
@@ -548,6 +555,21 @@ export class Matrix3 {
     out.c = a31 * b11 + a32 * b21 + a33 * b31
     out.f = a31 * b12 + a32 * b22 + a33 * b32
     out.i = a31 * b13 + a32 * b23 + a33 * b33
+
+    return out
+  }
+
+  /**
+   * Multiplies a matrix by a vector.
+   */
+  static multiplyVector(matrix: Matrix3, vector: Vector3, out = new Vector3()): Vector3 {
+    const x = vector.x
+    const y = vector.y
+    const z = vector.z
+
+    out.x = matrix.a * x + matrix.d * y + matrix.g * z
+    out.y = matrix.b * x + matrix.e * y + matrix.h * z
+    out.z = matrix.c * x + matrix.f * y + matrix.i * z
 
     return out
   }
