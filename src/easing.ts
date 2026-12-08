@@ -124,3 +124,15 @@ export function exponentialIn(x: number): number {
 export function exponentialOut(x: number): number {
   return x === 1 ? 1 : 1 - Math.pow(2, -10 * x)
 }
+
+/** Combines exponential acceleration and deceleration. */
+export function exponentialInOut(x: number): number {
+  if (x === 0) return 0
+  if (x === 1) return 1
+
+  const x2 = x * 2
+
+  if (x2 < 1) return 0.5 * Math.pow(1024, x2 - 1)
+
+  return 0.5 * (-Math.pow(2, -10 * (x2 - 1)) + 2)
+}
