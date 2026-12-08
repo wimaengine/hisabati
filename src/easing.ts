@@ -21,3 +21,12 @@ export function quadraticIn(x: number): number {
 export function quadraticOut(x: number): number {
   return x * (2 - x)
 }
+
+/** Combines quadratic acceleration and deceleration around the midpoint. */
+export function quadraticInOut(x: number): number {
+  const x2 = x * 2
+
+  if (x2 < 1) return 0.5 * x2 * x2
+
+  return -0.5 * ((x2 - 1) * (x2 - 3) - 1)
+}
