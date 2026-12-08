@@ -76,3 +76,8 @@ export function quarticInOut(x: number): number {
 
   return -0.5 * (x3 * x3 * x3 * x3 - 2)
 }
+
+/** Accelerates from the start with a quintic curve. */
+export function quinticIn(x: number): number {
+  return x * x * x * x * x
+}
