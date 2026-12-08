@@ -165,6 +165,40 @@ export class Vector4 {
   }
 
   /**
+   * Writes a vector to a DataView as 32-bit float values.
+   * @param value Instance whose components are written in serialization order.
+   * @param dataView Destination view.
+   * @param offset Byte offset to begin writing at.
+   * @param endianness Pass true (the default) for little-endian; false for big-endian.
+   * @returns The DataView, allowing chained writes.
+   */
+  static toBuffer(value: Vector4, dataView: DataView, offset = 0, endianness = true): DataView {
+    dataView.setFloat32(offset, value.x, endianness)
+    dataView.setFloat32(offset + 4, value.y, endianness)
+    dataView.setFloat32(offset + 8, value.z, endianness)
+    dataView.setFloat32(offset + 12, value.w, endianness)
+
+    return dataView
+  }
+
+  /**
+   * Reads a vector from a DataView as 32-bit float values.
+   * @param dataView Source view.
+   * @param offset Byte offset to begin reading at.
+   * @param endianness Pass true (the default) for little-endian; false for big-endian.
+   * @param out Optional Vector4 instance to populate.
+   * @returns The populated Vector4.
+   */
+  static fromBuffer(dataView: DataView, offset = 0, endianness = true, out = new Vector4()): Vector4 {
+    out.x = dataView.getFloat32(offset, endianness)
+    out.y = dataView.getFloat32(offset + 4, endianness)
+    out.z = dataView.getFloat32(offset + 8, endianness)
+    out.w = dataView.getFloat32(offset + 12, endianness)
+
+    return out
+  }
+
+  /**
    * Serializes a vector to an object.
    */
   static serialize(value: Vector4): Vector4Like {
