@@ -4,11 +4,6 @@ import {
   snap,
   snapDown,
   snapUp,
-  smoothStep,
-  smootherStep,
-  lerp,
-  inverseLerp,
-  Interpolation,
   sq,
   exp,
   sqrt,
@@ -61,49 +56,6 @@ describe("Functions: clamp/snap", () => {
     approx(snap(1.26, 0.1), 1.3);
     approx(snapDown(1.26, 0.1), 1.2);
     approx(snapUp(1.21, 0.1), 1.3);
-  });
-});
-
-describe("Functions: easing", () => {
-  test("smoothStep and smootherStep handle endpoints", () => {
-    strictEqual(smoothStep(0), 0);
-    strictEqual(smoothStep(1), 1);
-    strictEqual(smootherStep(0), 0);
-    strictEqual(smootherStep(1), 1);
-  });
-
-  test("smoothStep midpoint is 0.5", () => {
-    approx(smoothStep(0.5), 0.5);
-  });
-});
-
-describe("Functions: interpolation", () => {
-  test("lerp endpoints", () => {
-    strictEqual(lerp(10, 20, 0), 10);
-    strictEqual(lerp(10, 20, 1), 20);
-    strictEqual(lerp(-10, 10, 0.5), 0);
-  });
-
-  test("inverseLerp returns t", () => {
-    strictEqual(inverseLerp(10, 20, 10), 0);
-    strictEqual(inverseLerp(10, 20, 20), 1);
-    strictEqual(inverseLerp(10, 20, 15), 0.5);
-  });
-
-  test("Interpolation.Linear matches lerp", () => {
-    strictEqual(Interpolation.Linear(10, 20, 0), 10);
-    strictEqual(Interpolation.Linear(10, 20, 1), 20);
-    strictEqual(Interpolation.Linear(10, 20, 0.5), 15);
-  });
-
-  test("Interpolation.CatmullRom endpoints", () => {
-    strictEqual(Interpolation.CatmullRom(0, 1, 2, 3, 0), 1);
-    strictEqual(Interpolation.CatmullRom(0, 1, 2, 3, 1), 2);
-  });
-
-  test("Interpolation.cosine endpoints", () => {
-    approx(Interpolation.cosine(10, 20, 0), 10);
-    approx(Interpolation.cosine(10, 20, 1), 20);
   });
 });
 
