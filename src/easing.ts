@@ -166,3 +166,10 @@ export function elasticIn(x: number): number {
 
   return -Math.pow(2, 10 * (x - 1)) * Math.sin((x - 1.1) * 5 * Math.PI)
 }
+
+/** Decelerates with an elastic curve that can overshoot above one. */
+export function elasticOut(x: number): number {
+  if (x === 0 || x === 1) return x
+
+  return Math.pow(2, -10 * x) * Math.sin((x - 0.1) * 5 * Math.PI) + 1
+}
