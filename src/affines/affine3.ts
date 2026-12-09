@@ -191,10 +191,10 @@ export class Affine3 {
   }
 
   /**
-   * Inverts this affine in place.
+   * Returns the inverse of this affine.
    */
-  invert(): Affine3 {
-    return Affine3.invert(this)
+  inverse(): Affine3 {
+    return Affine3.inverse(this)
   }
 
   /**
@@ -670,7 +670,7 @@ export class Affine3 {
    * Divides two affines (out = affine1 * inverse(affine2)).
    */
   static divide(affine1: Affine3, affine2: Affine3, out = new Affine3()): Affine3 {
-    const multiplier = this.invert(affine2)
+    const multiplier = this.inverse(affine2)
 
     this.multiply(affine1, multiplier, out)
 
@@ -678,9 +678,9 @@ export class Affine3 {
   }
 
   /**
-   * Inverts an affine.
+   * Computes the inverse of an affine.
    */
-  static invert(affine: Affine3, out = new Affine3()): Affine3 {
+  static inverse(affine: Affine3, out = new Affine3()): Affine3 {
     const { a, b, c, d, e, f, g, h, i, x, y, z } = affine
     const t11 = i * e - h * f
     const t12 = h * c - i * b
