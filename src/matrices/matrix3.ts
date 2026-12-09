@@ -219,6 +219,13 @@ export class Matrix3 {
   }
 
   /**
+   * Returns the component-wise negation of this Matrix3.
+   */
+  negate(): Matrix3 {
+    return Matrix3.negate(this)
+  }
+
+  /**
    * Checks component-wise equality.
    */
   equals(matrix: Matrix3): boolean {
@@ -688,6 +695,23 @@ export class Matrix3 {
     out.g = (h * d - g * e) * detInv
     out.h = (g * b - h * a) * detInv
     out.i = (e * a - d * b) * detInv
+
+    return out
+  }
+
+  /**
+   * Negates each component of a Matrix3.
+   */
+  static negate(value: Matrix3, out = new Matrix3()): Matrix3 {
+    out.a = -value.a
+    out.b = -value.b
+    out.c = -value.c
+    out.d = -value.d
+    out.e = -value.e
+    out.f = -value.f
+    out.g = -value.g
+    out.h = -value.h
+    out.i = -value.i
 
     return out
   }
