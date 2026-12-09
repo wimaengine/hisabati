@@ -26,6 +26,13 @@ export class Angle {
   }
 
   /**
+   * Returns this angle with its direction negated.
+   */
+  negate(): Angle {
+    return Angle.negate(this)
+  }
+
+  /**
    * Linearly interpolates between two angles.
    */
   static lerp(a: Angle, b: Angle, t: number, out: Angle): void {
@@ -37,6 +44,15 @@ export class Angle {
    */
   static copy(angle: Angle, out = new Angle()): Angle {
     out.value = angle.value
+
+    return out
+  }
+
+  /**
+   * Negates an angle's radians.
+   */
+  static negate(angle: Angle, out = new Angle()): Angle {
+    out.value = -angle.value
 
     return out
   }
