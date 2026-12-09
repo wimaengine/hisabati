@@ -122,8 +122,11 @@ export class Vector2 {
     return Vector2.reverse(this)
   }
 
-  invert(): Vector2 {
-    return Vector2.invert(this)
+  /**
+   * Returns the inverse of this vector.
+   */
+  inverse(): Vector2 {
+    return Vector2.inverse(this)
   }
 
   equals(v: Vector2): boolean {
@@ -374,7 +377,7 @@ export class Vector2 {
     return Vector2.multiplyScalar(v, -1, out)
   }
 
-  static invert(v: Vector2, out = new Vector2()): Vector2 {
+  static inverse(v: Vector2, out = new Vector2()): Vector2 {
     out.x = invert(v.x)
     out.y = invert(v.y)
 
