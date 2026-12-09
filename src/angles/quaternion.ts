@@ -59,6 +59,13 @@ export class Quaternion {
   }
 
   /**
+   * Returns this quaternion with all components negated.
+   */
+  negate(): Quaternion {
+    return Quaternion.negate(this)
+  }
+
+  /**
    * Returns the multiplicative inverse of this quaternion.
    */
   inverse(): Quaternion {
@@ -398,6 +405,18 @@ export class Quaternion {
     out.y = -quaternion.y
     out.z = -quaternion.z
     out.w = quaternion.w
+
+    return out
+  }
+
+  /**
+   * Negates all components of a quaternion.
+   */
+  static negate(quaternion: Quaternion, out = new Quaternion()): Quaternion {
+    out.x = -quaternion.x
+    out.y = -quaternion.y
+    out.z = -quaternion.z
+    out.w = -quaternion.w
 
     return out
   }
