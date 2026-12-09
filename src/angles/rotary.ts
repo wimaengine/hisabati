@@ -104,6 +104,13 @@ export class Rotary {
   }
 
   /**
+   * Returns the multiplicative inverse of this rotary.
+   */
+  inverse(): Rotary {
+    return Rotary.inverse(this)
+  }
+
+  /**
    * Checks component-wise equality.
    */
   equals(rotary: Rotary): boolean {
@@ -292,6 +299,25 @@ export class Rotary {
   static reverse(rotation: Rotary, out = new Rotary()): Rotary {
     out.cos = -rotation.cos
     out.sin = -rotation.sin
+
+    return out
+  }
+
+  /**
+   * Computes the multiplicative inverse of a rotary.
+   * A zero-magnitude rotary returns zero.
+   */
+  static inverse(rotation: Rotary, out = new Rotary()): Rotary {
+    const magnitudeSquared = Rotary.magnitudeSquared(rotation)
+
+    if (magnitudeSquared === 0) {
+      out.cos = 0
+      out.sin = 0
+      return out
+    }
+
+    out.cos = rotation.cos / magnitudeSquared
+    out.sin = -rotation.sin / magnitudeSquared
 
     return out
   }
