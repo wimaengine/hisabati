@@ -175,10 +175,10 @@ export class Matrix2 {
   }
 
   /**
-   * Inverts this matrix in place.
+   * Returns the inverse of this matrix.
    */
-  invert(): Matrix2 {
-    return Matrix2.invert(this)
+  inverse(): Matrix2 {
+    return Matrix2.inverse(this)
   }
 
   /**
@@ -496,7 +496,7 @@ export class Matrix2 {
    * Divides two matrices (out = matrix1 * inverse(matrix2)).
    */
   static divide(matrix1: Matrix2, matrix2: Matrix2, out = new Matrix2()): Matrix2 {
-    const multiplier = this.invert(matrix2)
+    const multiplier = this.inverse(matrix2)
 
     this.multiply(matrix1, multiplier, out)
 
@@ -513,9 +513,9 @@ export class Matrix2 {
   }
 
   /**
-   * Inverts a matrix.
+   * Computes the inverse of a matrix.
    */
-  static invert(matrix: Matrix2, out = new Matrix2()): Matrix2 {
+  static inverse(matrix: Matrix2, out = new Matrix2()): Matrix2 {
     const { a, b, c, d } = matrix
     const det = this.determinant(matrix)
 
