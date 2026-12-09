@@ -306,6 +306,13 @@ export class Matrix4 {
   }
 
   /**
+   * Returns the component-wise negation of this Matrix4.
+   */
+  negate(): Matrix4 {
+    return Matrix4.negate(this)
+  }
+
+  /**
    * Checks component-wise equality.
    */
   equals(matrix: Matrix4): boolean {
@@ -1053,6 +1060,30 @@ export class Matrix4 {
     out.n = (n13 * n24 * n31 - n14 * n23 * n31 + n14 * n21 * n33 - n11 * n24 * n33 - n13 * n21 * n34 + n11 * n23 * n34) * detInv
     out.o = (n14 * n22 * n31 - n12 * n24 * n31 - n14 * n21 * n32 + n11 * n24 * n32 + n12 * n21 * n34 - n11 * n22 * n34) * detInv
     out.p = (n12 * n23 * n31 - n13 * n22 * n31 + n13 * n21 * n32 - n11 * n23 * n32 - n12 * n21 * n33 + n11 * n22 * n33) * detInv
+
+    return out
+  }
+
+  /**
+   * Negates each component of a Matrix4.
+   */
+  static negate(value: Matrix4, out = new Matrix4()): Matrix4 {
+    out.a = -value.a
+    out.b = -value.b
+    out.c = -value.c
+    out.d = -value.d
+    out.e = -value.e
+    out.f = -value.f
+    out.g = -value.g
+    out.h = -value.h
+    out.i = -value.i
+    out.j = -value.j
+    out.k = -value.k
+    out.l = -value.l
+    out.m = -value.m
+    out.n = -value.n
+    out.o = -value.o
+    out.p = -value.p
 
     return out
   }
