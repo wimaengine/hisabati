@@ -217,10 +217,10 @@ describe("Testing `Vector3`", () => {
         deepStrictEqual(actual, expected)
     })
 
-    test("`Vector3.reverse` operates correctly", () => {
+    test("`Vector3.negate` operates correctly", () => {
         const operand = new Vector3(4, 6, -8)
         const expected = new Vector3(-4, -6, 8)
-        const actual = Vector3.reverse(operand)
+        const actual = Vector3.negate(operand)
 
         deepStrictEqual(actual, expected)
     })
