@@ -228,7 +228,7 @@ describe("Testing `Vector4`", () => {
     test("`Vector4.invert` operates correctly", () => {
         const vector = new Vector4(0.5, 0.5, 0.25, -0.25)
         const expected = new Vector4(2, 2, 4, -4)
-        const actual = Vector4.invert(vector)
+        const actual = Vector4.inverse(vector)
 
         deepStrictEqual(actual, expected)
     })

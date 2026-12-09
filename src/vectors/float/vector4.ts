@@ -116,8 +116,11 @@ export class Vector4 {
     return Vector4.reverse(this)
   }
 
-  invert(): Vector4 {
-    return Vector4.invert(this)
+  /**
+   * Returns the inverse of this vector.
+   */
+  inverse(): Vector4 {
+    return Vector4.inverse(this)
   }
 
   equals(v: Vector4): boolean {
@@ -412,7 +415,7 @@ export class Vector4 {
     return out
   }
 
-  static invert(v: Vector4, out = new Vector4()): Vector4 {
+  static inverse(v: Vector4, out = new Vector4()): Vector4 {
     out.x = invert(v.x)
     out.y = invert(v.y)
     out.z = invert(v.z)
