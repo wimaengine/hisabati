@@ -182,6 +182,13 @@ export class Matrix2 {
   }
 
   /**
+   * Returns the component-wise negation of this Matrix2.
+   */
+  negate(): Matrix2 {
+    return Matrix2.negate(this)
+  }
+
+  /**
    * Checks component-wise equality.
    */
   equals(matrix: Matrix2): boolean {
@@ -529,6 +536,18 @@ export class Matrix2 {
     out.b = detInv * -b
     out.c = detInv * -c
     out.d = detInv * a
+
+    return out
+  }
+
+  /**
+   * Negates each component of a Matrix2.
+   */
+  static negate(value: Matrix2, out = new Matrix2()): Matrix2 {
+    out.a = -value.a
+    out.b = -value.b
+    out.c = -value.c
+    out.d = -value.d
 
     return out
   }
