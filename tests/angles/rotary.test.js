@@ -162,10 +162,10 @@ describe("Testing `Rotary`", () => {
         strictEqual(Rotary.fuzzyEqual(expected,actual), true)
     })
 
-    test("`Rotary.reverse` operates correctly", () => {
+    test("`Rotary.negate` operates correctly", () => {
         const operand = new Rotary(4, 6)
         const expected = new Rotary(-4, -6)
-        const actual = Rotary.reverse(operand)
+        const actual = Rotary.negate(operand)
 
         deepStrictEqual(actual, expected)
     })

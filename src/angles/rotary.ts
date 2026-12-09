@@ -97,10 +97,10 @@ export class Rotary {
   }
 
   /**
-   * Negates the sine component.
+   * Returns the component-wise negation of this rotary.
    */
-  reverse(): Rotary {
-    return Rotary.reverse(this)
+  negate(): Rotary {
+    return Rotary.negate(this)
   }
 
   /**
@@ -301,9 +301,9 @@ export class Rotary {
   }
 
   /**
-   * Negates the sine component of a rotary.
+   * Negates each component of a rotary.
    */
-  static reverse(rotation: Rotary, out = new Rotary()): Rotary {
+  static negate(rotation: Rotary, out = new Rotary()): Rotary {
     out.cos = -rotation.cos
     out.sin = -rotation.sin
 
