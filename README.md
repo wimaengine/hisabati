@@ -49,7 +49,7 @@ Import only the parts you need.
   * Clamp and step helpers for numeric ranges
   * Linear interpolation and inverse interpolation
   * Smooth-step easing functions
-  * Index-to-coordinate mapping in 2D and 3D, and range remapping
+  * Convert between linear indices and 2D/3D vectors, and remap ranges
   * General math helpers for power, square root, rounding, wrapping, and inversion
   * Pairing helpers and approximate equality checks
   * Random number helpers
