@@ -118,8 +118,11 @@ export class Vector2 {
     return Vector2.cross(this, v)
   }
 
-  reverse(): Vector2 {
-    return Vector2.reverse(this)
+  /**
+   * Returns the component-wise negation of this vector.
+   */
+  negate(): Vector2 {
+    return Vector2.negate(this)
   }
 
   /**
@@ -373,7 +376,10 @@ export class Vector2 {
     return Vector2.multiplyScalar(v1, 1 / n, out)
   }
 
-  static reverse(v: Vector2, out = new Vector2()): Vector2 {
+  /**
+   * Negates each component of a vector.
+   */
+  static negate(v: Vector2, out = new Vector2()): Vector2 {
     return Vector2.multiplyScalar(v, -1, out)
   }
 
