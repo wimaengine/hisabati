@@ -299,10 +299,10 @@ export class Matrix4 {
   }
 
   /**
-   * Inverts this matrix in place.
+   * Returns the inverse of this matrix.
    */
-  invert(): Matrix4 {
-    return Matrix4.invert(this)
+  inverse(): Matrix4 {
+    return Matrix4.inverse(this)
   }
 
   /**
@@ -986,7 +986,7 @@ export class Matrix4 {
    * Divides two matrices (out = matrix1 * inverse(matrix2)).
    */
   static divide(matrix1: Matrix4, matrix2: Matrix4, out = new Matrix4()): Matrix4 {
-    const multiplier = this.invert(matrix2)
+    const multiplier = this.inverse(matrix2)
 
     this.multiply(matrix1, multiplier, out)
 
@@ -1003,9 +1003,9 @@ export class Matrix4 {
   }
 
   /**
-   * Inverts a matrix.
+   * Computes the inverse of a matrix.
    */
-  static invert(matrix: Matrix4, out = new Matrix4()): Matrix4 {
+  static inverse(matrix: Matrix4, out = new Matrix4()): Matrix4 {
     const n11 = matrix.a
     const n21 = matrix.b
     const n31 = matrix.c

@@ -333,7 +333,7 @@ describe("Testing `Matrix4`", () => {
             -8, -1, 2, 2,
             3, 0.5, -1, -0.5
         )
-        const destination = Matrix4.invert(matrix)
+        const destination = Matrix4.inverse(matrix)
 
         deepStrictEqual(destination, expected)
     })
@@ -351,7 +351,7 @@ describe("Testing `Matrix4`", () => {
             0, 0, 0, 0,
             0, 0, 0, 0
         )
-        const destination = Matrix4.invert(matrix)
+        const destination = Matrix4.inverse(matrix)
 
         deepStrictEqual(destination, expected)
     })
