@@ -104,6 +104,13 @@ export class Rotary {
   }
 
   /**
+   * Returns the complex conjugate of this rotary.
+   */
+  conjugate(): Rotary {
+    return Rotary.conjugate(this)
+  }
+
+  /**
    * Returns the multiplicative inverse of this rotary.
    */
   inverse(): Rotary {
@@ -298,6 +305,16 @@ export class Rotary {
    */
   static reverse(rotation: Rotary, out = new Rotary()): Rotary {
     out.cos = -rotation.cos
+    out.sin = -rotation.sin
+
+    return out
+  }
+
+  /**
+   * Computes the complex conjugate of a rotary.
+   */
+  static conjugate(rotation: Rotary, out = new Rotary()): Rotary {
+    out.cos = rotation.cos
     out.sin = -rotation.sin
 
     return out
