@@ -98,9 +98,9 @@ describe("Testing `Quaternion`", () => {
         deepStrictEqual(Quaternion.dot(operand1, operand2), 122)
     })
 
-    test('`Quaternion.reverse` operates correctly', () => {
+    test('`Quaternion.conjugate` operates correctly', () => {
         const quaternion = new Quaternion(1, -2, 3, 4)
-        const actual = Quaternion.reverse(quaternion)
+        const actual = Quaternion.conjugate(quaternion)
         const expected = new Quaternion(-1, 2, -3, 4)
 
         deepStrictEqual(actual, expected)

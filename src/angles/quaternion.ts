@@ -52,10 +52,10 @@ export class Quaternion {
   }
 
   /**
-   * Negates the vector part of this quaternion.
+   * Returns the conjugate of this quaternion.
    */
-  reverse(): Quaternion {
-    return Quaternion.reverse(this)
+  conjugate(): Quaternion {
+    return Quaternion.conjugate(this)
   }
 
   /**
@@ -391,13 +391,13 @@ export class Quaternion {
   }
 
   /**
-   * Negates the vector part of a quaternion.
+   * Computes the conjugate of a quaternion.
    */
-  static reverse(a: Quaternion, out = new Quaternion()): Quaternion {
-    out.x = -a.x
-    out.y = -a.y
-    out.z = -a.z
-    out.w = a.w
+  static conjugate(quaternion: Quaternion, out = new Quaternion()): Quaternion {
+    out.x = -quaternion.x
+    out.y = -quaternion.y
+    out.z = -quaternion.z
+    out.w = quaternion.w
 
     return out
   }
