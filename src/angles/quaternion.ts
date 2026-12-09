@@ -59,6 +59,13 @@ export class Quaternion {
   }
 
   /**
+   * Returns the multiplicative inverse of this quaternion.
+   */
+  inverse(): Quaternion {
+    return Quaternion.inverse(this)
+  }
+
+  /**
    * Computes the dot product with another quaternion.
    */
   dot(v: Quaternion): number {
@@ -391,6 +398,25 @@ export class Quaternion {
     out.y = -a.y
     out.z = -a.z
     out.w = a.w
+
+    return out
+  }
+
+  /**
+   * Computes the multiplicative inverse of a quaternion.
+   * A zero-magnitude quaternion returns zero.
+   */
+  static inverse(quaternion: Quaternion, out = new Quaternion()): Quaternion {
+    const magnitudeSquared = Quaternion.magnitudeSquared(quaternion)
+
+    if (magnitudeSquared === 0) {
+      return Quaternion.zero(out)
+    }
+
+    out.x = -quaternion.x / magnitudeSquared
+    out.y = -quaternion.y / magnitudeSquared
+    out.z = -quaternion.z / magnitudeSquared
+    out.w = quaternion.w / magnitudeSquared
 
     return out
   }
