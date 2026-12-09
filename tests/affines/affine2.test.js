@@ -402,7 +402,7 @@ describe("Testing `Affine2`", () => {
             0, 1, -100,
             -1, 0, 100
         )
-        const result = Affine2.invert(affine)
+        const result = Affine2.inverse(affine)
 
         deepStrictEqual(result, expected)
     })
@@ -417,7 +417,7 @@ describe("Testing `Affine2`", () => {
             1, -0, -100,
             -0, 1, -100
         )
-        const result = Affine2.invert(affine)
+        const result = Affine2.inverse(affine)
 
         deepStrictEqual(result, expected)
     })
